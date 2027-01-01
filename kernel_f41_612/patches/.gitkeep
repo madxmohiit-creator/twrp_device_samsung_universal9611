@@ -1,0 +1,2 @@
+# Place ordered F41-only kernel patches here (for example 0001-f41-deep-sleep.patch).
+# .github/workflows/build-kernel-6.12.yml applies every *.patch file in sorted order.
