@@ -1,0 +1,16 @@
+From: gamindeee <gamindeee@local>
+Subject: [PATCH] soc: samsung: Build sec_class built-in for F41 no-vendor_dlkm image
+
+drivers/soc/samsung/Makefile hardcodes `obj-m += sec_class.o`, which
+is unaffected when converting `=m` Kconfig symbols to `=y`. Linking
+sm5713_muic.o and melfas_mss100.o built-in therefore fails with
+undefined references to sec_device_create and sec_device_destroy.
+
+--- a/kernel-6.12/drivers/soc/samsung/Makefile
++++ b/kernel-6.12/drivers/soc/samsung/Makefile
+@@ -17,4 +17,4 @@
+ obj-$(CONFIG_EXYNOS9610_G3D_PD)		+= exynos9610-g3d-pd.o
+ obj-$(CONFIG_EXYNOS9610_PM)		+= exynos9610-pm.o
+ obj-$(CONFIG_EXYNOS_PM_QOS)		+= exynos_pm_qos.o
+-obj-m					+= sec_class.o
++obj-y					+= sec_class.o

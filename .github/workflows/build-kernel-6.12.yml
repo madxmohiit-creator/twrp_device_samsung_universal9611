@@ -249,7 +249,7 @@ jobs:
               CONFIG_USB_DWC3_HOST \
               CONFIG_USB_DWC3_OTG \
               CONFIG_SND_USB_AUDIO \
-              CONFIG_EXYNOS_PM \
+              CONFIG_EXYNOS9610_PM \
               CONFIG_EXYNOS_PM_QOS \
               CONFIG_MUIC_SM5713 \
               CONFIG_CHARGER_SM5713 \
