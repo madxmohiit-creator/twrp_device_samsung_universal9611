@@ -1,0 +1,48 @@
+target=f41 (SM-F415F)
+kernel_ref=release (b00b7b9653df)
+builtin_mode=all_builtin
+dtbo_hw_rev_end=0x000000ff
+localversion=-android16-6-f41-gb00b7b9653df-4k
+dts_source=derived_from_m31
+--- Applied Patches ---
+0001-f41-builtin-sec-class.patch
+--- tzdev Node Audit ---
+  WARN MISSING s5p-smem in drivers/
+  OK   tzic -> /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s3c64xx.c /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s5pv210.c 
+  WARN MISSING iccc_ready in drivers/
+  OK   tzdev -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/ion_fd2phys_v1.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_cma.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.h 
+  OK   tziwsock -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c 
+  OK   tziwshmem -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c 
+  OK   tzirs -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/Makefile 
+--- Key F41 / Android 17 / TEEGRIS / Debug Symbols ---
+CONFIG_DM_DEFAULT_KEY=y
+CONFIG_FS_ENCRYPTION=y
+CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_F2FS_FS=y
+CONFIG_EROFS_FS=y
+CONFIG_BPF_JIT=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_PSTORE_RAM=y
+CONFIG_TZDEV=y
+CONFIG_MALI_MIDGARD=y
+CONFIG_SCSI_UFS_EXYNOS=y
+CONFIG_DRM_EXYNOS=y
+CONFIG_DRM_PANEL_SAMSUNG_EA8076=y
+CONFIG_TOUCHSCREEN_MELFAS_MSS100=y
+CONFIG_USB_DWC3=y
+CONFIG_USB_DWC3_EXYNOS=y
+CONFIG_USB_DWC3_OF_SIMPLE=y
+CONFIG_USB_DWC3_DUAL_ROLE=y
+# CONFIG_USB_DWC3_HOST is not set
+CONFIG_USB_DWC3_OTG=<absent>
+CONFIG_SND_USB_AUDIO=y
+CONFIG_EXYNOS9610_PM=y
+CONFIG_EXYNOS_PM_QOS=y
+CONFIG_MUIC_SM5713=y
+CONFIG_CHARGER_SM5713=y
+CONFIG_BATTERY_SM5713=y
+--- Remaining =m symbols ---
+(none)
