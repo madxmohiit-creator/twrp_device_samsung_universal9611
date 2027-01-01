@@ -9,12 +9,13 @@ on:
         default: "release"
         type: string
       builtin_mode:
-        description: "all_builtin = flip remaining =m to =y; minimal_test = keep =m unloaded to isolate early S-Boot/initcall hang; upstream_modules = keep =m + vendor_dlkm.img"
+        description: "all_builtin = flip all =m to =y; core_storage = minimal_test + UFS/encryption + on-screen initcall debug; minimal_test = keep =m unloaded; upstream_modules = keep =m + vendor_dlkm.img"
         required: true
         default: "all_builtin"
         type: choice
         options:
           - all_builtin
+          - core_storage
           - minimal_test
           - upstream_modules
       dtbo_hw_rev_end:
@@ -205,6 +206,32 @@ jobs:
               'CONFIG_CMDLINE="loglevel=7 log_buf_len=4M loop.max_part=7 androidboot.super_partition=super androidboot.boot_devices=13520000.ufs androidboot.usbcontroller=13200000.dwc3 clk_ignore_unused reserve-fimc=0 fw_devlink=permissive console=tty0"' \
               > "$OUT/minimal_diag.config"
             "$KDIR/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "$OUT/minimal_diag.config"
+          elif [ "${{ inputs.builtin_mode }}" = "core_storage" ]; then
+            echo "=== core_storage mode: minimal_test + UFS/encryption built-in + on-screen initcall_debug (other =m drivers stay unloaded) ==="
+            printf '%s\n' \
+              'CONFIG_DM_DEFAULT_KEY=y' \
+              'CONFIG_FS_ENCRYPTION=y' \
+              'CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y' \
+              'CONFIG_BLK_INLINE_ENCRYPTION=y' \
+              'CONFIG_F2FS_FS=y' \
+              'CONFIG_F2FS_FS_SECURITY=y' \
+              'CONFIG_F2FS_FS_COMPRESSION=y' \
+              'CONFIG_EROFS_FS=y' \
+              'CONFIG_BPF_JIT=y' \
+              'CONFIG_PHY_SAMSUNG_UFS=y' \
+              'CONFIG_SCSI_UFS_EXYNOS=y' \
+              'CONFIG_PSTORE=y' \
+              'CONFIG_PSTORE_CONSOLE=y' \
+              'CONFIG_PSTORE_PMSG=y' \
+              'CONFIG_PSTORE_RAM=y' \
+              'CONFIG_PANIC_TIMEOUT=10' \
+              'CONFIG_FB_SIMPLE=y' \
+              'CONFIG_FRAMEBUFFER_CONSOLE=y' \
+              '# CONFIG_EFI is not set' \
+              '# CONFIG_EFI_STUB is not set' \
+              'CONFIG_CMDLINE="ignore_loglevel initcall_debug loglevel=7 log_buf_len=4M loop.max_part=7 androidboot.super_partition=super androidboot.boot_devices=13520000.ufs androidboot.usbcontroller=13200000.dwc3 clk_ignore_unused reserve-fimc=0 fw_devlink=permissive console=tty0"' \
+              > "$OUT/core_storage.config"
+            "$KDIR/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "$OUT/core_storage.config"
           else
             "$KDIR/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "$OVL/configs/f41_overrides.config"
           fi
@@ -286,6 +313,8 @@ jobs:
 
           if [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
             REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE"
+          elif [ "${{ inputs.builtin_mode }}" = "core_storage" ]; then
+            REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE CONFIG_PHY_SAMSUNG_UFS CONFIG_SCSI_UFS_EXYNOS CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS"
           else
             REQ_LIST="CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_PSTORE_RAM"
           fi
@@ -310,7 +339,7 @@ jobs:
           ccache -o compression=true
           cd "$KDIR"
 
-          if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
+          if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "core_storage" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
             make O="$OUT" ARCH=arm64 CC="ccache clang" LLVM=1 LLVM_IAS=1 -j"$(nproc --all)" \
               DTC_FLAGS=-@ Image exynos/exynos9611-f41.dtb exynos/exynos9611-f41_swa_open_00.dtbo
           else
@@ -348,14 +377,19 @@ jobs:
           } >> "$GITHUB_WORKSPACE/output-612/config_audit.txt"
 
           if [ "${{ inputs.pack_ak3 }}" = "true" ]; then
-            if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
+            if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "core_storage" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
               python3 - "${{ inputs.builtin_mode }}" <<'PY'
           import os, sys, zipfile
           from datetime import datetime, timezone
           from pathlib import Path
 
           mode = sys.argv[1]
-          tag = "MINIMAL-DIAG" if mode == "minimal_test" else "builtin-EXPERIMENTAL"
+          tags = {
+              "minimal_test": "MINIMAL-DIAG",
+              "core_storage": "CORE-STORAGE",
+              "all_builtin": "builtin-EXPERIMENTAL",
+          }
+          tag = tags[mode]
           ak3 = Path.home() / "k612/kernel-6.12/AnyKernel3"
           out_dir = Path(os.environ["GITHUB_WORKSPACE"]) / "output-612"
           zip_path = out_dir / f"F41-6.12-{tag}-{datetime.now(timezone.utc).strftime('%Y%m%d')}.zip"
