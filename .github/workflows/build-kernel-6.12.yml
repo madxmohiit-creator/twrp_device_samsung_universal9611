@@ -218,7 +218,7 @@ jobs:
               > "$OUT/minimal_diag.config"
             "$KDIR/scripts/kconfig/merge_config.sh" -m -O "$OUT" "$OUT/.config" "$OUT/minimal_diag.config"
           elif [ "${{ inputs.builtin_mode }}" = "core_storage" ]; then
-            echo "=== core_storage mode: minimal_test + UFS/encryption + TZDEV + USB DWC3 built-in + on-screen initcall_debug (other =m drivers stay unloaded) ==="
+            echo "=== core_storage mode: minimal_test + UFS/encryption + TZDEV + USB DWC3 + Display/GPU built-in + on-screen initcall_debug (other =m drivers stay unloaded) ==="
             printf '%s\n' \
               'CONFIG_DM_DEFAULT_KEY=y' \
               'CONFIG_FS_ENCRYPTION=y' \
@@ -241,6 +241,16 @@ jobs:
               'CONFIG_USB_DWC3_OF_SIMPLE=y' \
               'CONFIG_USB_DWC3_DUAL_ROLE=y' \
               'CONFIG_PHY_EXYNOS5_USBDRD=y' \
+              'CONFIG_DRM_KMS_HELPER=y' \
+              'CONFIG_DRM_EXYNOS=y' \
+              'CONFIG_DRM_PANEL_SAMSUNG_EA8076=y' \
+              'CONFIG_PHY_EXYNOS_DP_VIDEO=y' \
+              'CONFIG_PHY_EXYNOS_MIPI_VIDEO=y' \
+              'CONFIG_PHY_EXYNOS8895_MIPI=y' \
+              'CONFIG_EXYNOS_GRAPHICS_G2D=y' \
+              'CONFIG_EXYNOS9610_G3D_CLK=y' \
+              'CONFIG_EXYNOS9610_G3D_PD=y' \
+              'CONFIG_MALI_MIDGARD=y' \
               'CONFIG_PSTORE=y' \
               'CONFIG_PSTORE_CONSOLE=y' \
               'CONFIG_PSTORE_PMSG=y' \
@@ -311,10 +321,17 @@ jobs:
               CONFIG_TZDEV \
               CONFIG_TZDEV_SRPMB \
               CONFIG_ION_FD2PHYS \
+              CONFIG_EXYNOS9610_G3D_CLK \
+              CONFIG_EXYNOS9610_G3D_PD \
               CONFIG_MALI_MIDGARD \
               CONFIG_SCSI_UFS_EXYNOS \
+              CONFIG_DRM_KMS_HELPER \
               CONFIG_DRM_EXYNOS \
               CONFIG_DRM_PANEL_SAMSUNG_EA8076 \
+              CONFIG_PHY_EXYNOS_DP_VIDEO \
+              CONFIG_PHY_EXYNOS_MIPI_VIDEO \
+              CONFIG_PHY_EXYNOS8895_MIPI \
+              CONFIG_EXYNOS_GRAPHICS_G2D \
               CONFIG_TOUCHSCREEN_MELFAS_MSS100 \
               CONFIG_USB_ROLE_SWITCH \
               CONFIG_USB_XHCI_PLATFORM \
@@ -340,7 +357,7 @@ jobs:
           if [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
             REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE"
           elif [ "${{ inputs.builtin_mode }}" = "core_storage" ]; then
-            REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE CONFIG_PHY_SAMSUNG_UFS CONFIG_SCSI_UFS_EXYNOS CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_TZDEV CONFIG_TZDEV_SRPMB CONFIG_ION_FD2PHYS CONFIG_USB_ROLE_SWITCH CONFIG_USB_XHCI_PLATFORM CONFIG_USB_DWC3 CONFIG_USB_DWC3_EXYNOS CONFIG_USB_DWC3_OF_SIMPLE CONFIG_USB_DWC3_DUAL_ROLE CONFIG_PHY_EXYNOS5_USBDRD"
+            REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE CONFIG_PHY_SAMSUNG_UFS CONFIG_SCSI_UFS_EXYNOS CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_TZDEV CONFIG_TZDEV_SRPMB CONFIG_ION_FD2PHYS CONFIG_USB_ROLE_SWITCH CONFIG_USB_XHCI_PLATFORM CONFIG_USB_DWC3 CONFIG_USB_DWC3_EXYNOS CONFIG_USB_DWC3_OF_SIMPLE CONFIG_USB_DWC3_DUAL_ROLE CONFIG_PHY_EXYNOS5_USBDRD CONFIG_DRM_KMS_HELPER CONFIG_DRM_EXYNOS CONFIG_DRM_PANEL_SAMSUNG_EA8076 CONFIG_PHY_EXYNOS_DP_VIDEO CONFIG_PHY_EXYNOS_MIPI_VIDEO CONFIG_PHY_EXYNOS8895_MIPI CONFIG_EXYNOS_GRAPHICS_G2D CONFIG_EXYNOS9610_G3D_CLK CONFIG_EXYNOS9610_G3D_PD CONFIG_MALI_MIDGARD"
           else
             REQ_LIST="CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_PSTORE_RAM"
           fi
