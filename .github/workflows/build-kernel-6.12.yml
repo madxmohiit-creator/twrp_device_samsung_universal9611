@@ -136,6 +136,61 @@ jobs:
             echo "(no custom *.patch files yet)"
           fi
 
+          echo "=== 1b/4 Guarding CMU_G3D reads in clk-exynos9610-g3d.c behind PMU_G3D_STATUS ==="
+          python3 - "$KDIR/drivers/clk/samsung/clk-exynos9610-g3d.c" <<'PY'
+          import re, sys
+          from pathlib import Path
+
+          p = Path(sys.argv[1])
+          src = p.read_text(encoding="utf-8")
+          orig = src
+
+          helper = (
+              "\n"
+              "#define F41_PMU_G3D_STATUS_PHYS\t0x11864064UL\n"
+              "#define F41_G3D_PD_ON_MASK\t0xfu\n"
+              "static void __iomem *f41_g3d_pmu_status;\n"
+              "static bool f41_g3d_pd_is_on(void)\n"
+              "{\n"
+              "\treturn f41_g3d_pmu_status &&\n"
+              "\t       ((readl_relaxed(f41_g3d_pmu_status) & F41_G3D_PD_ON_MASK) == F41_G3D_PD_ON_MASK);\n"
+              "}\n"
+          )
+
+          m = re.search(r'^struct exynos9610_g3d_clk\s*\{.*?^};\n', src, re.M | re.S)
+          assert m, "Could not find struct exynos9610_g3d_clk definition"
+          src = src[:m.end()] + helper + src[m.end():]
+
+          old_recalc = "\treturn g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));"
+          new_recalc = (
+              "\tif (!f41_g3d_pd_is_on())\n"
+              "\t\treturn g3d->cur_hz;\n"
+              "\treturn g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));"
+          )
+          assert src.count(old_recalc) == 1, f"Expected 1 recalc_rate readl, found {src.count(old_recalc)}"
+          src = src.replace(old_recalc, new_recalc, 1)
+
+          old_probe = "\tg3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));"
+          new_probe = (
+              "\tf41_g3d_pmu_status = devm_ioremap(dev, F41_PMU_G3D_STATUS_PHYS, 4);\n"
+              "\tif (f41_g3d_pd_is_on()) {\n"
+              "\t\tg3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));\n"
+              "\t} else {\n"
+              "\t\tg3d->cur_hz = 260000000UL;\n"
+              "\t\tdev_info(dev, \"G3D PD off during probe (pmu_status=0x%x); deferring CMU_G3D read\\n\",\n"
+              "\t\t\t f41_g3d_pmu_status ? readl_relaxed(f41_g3d_pmu_status) : 0xffffffffu);\n"
+              "\t}"
+          )
+          assert src.count(old_probe) == 1, f"Expected 1 probe readl, found {src.count(old_probe)}"
+          src = src.replace(old_probe, new_probe, 1)
+
+          assert src != orig
+          p.write_text(src, encoding="utf-8")
+          print("OK: guarded clk-exynos9610-g3d.c recalc_rate and probe behind PMU_G3D_STATUS")
+          PY
+          git -C "$KROOT" diff kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c > "$OUT/g3d_clk_guard.diff" || true
+          cat "$OUT/g3d_clk_guard.diff"
+
           echo "=== 2/4 Staging F41-only DTS & DTBO overlay ==="
           DTS_SRC_DIR="$KDIR/arch/arm64/boot/dts/exynos"
           if [ -f "$OVL/dts/exynos9611-f41.dts" ]; then
@@ -242,6 +297,7 @@ jobs:
               'CONFIG_USB_DWC3_DUAL_ROLE=y' \
               'CONFIG_PHY_EXYNOS5_USBDRD=y' \
               'CONFIG_DRM_KMS_HELPER=y' \
+              'CONFIG_DRM_FBDEV_EMULATION=y' \
               'CONFIG_DRM_EXYNOS=y' \
               'CONFIG_DRM_PANEL_SAMSUNG_EA8076=y' \
               'CONFIG_PHY_EXYNOS_DP_VIDEO=y' \
@@ -252,7 +308,7 @@ jobs:
               'CONFIG_EXYNOS_ACPM_PROTOCOL=y' \
               'CONFIG_I2C_EXYNOS_SPEEDY=y' \
               'CONFIG_REGULATOR_S2MPU09=y' \
-              '# CONFIG_EXYNOS9610_G3D_CLK is not set' \
+              'CONFIG_EXYNOS9610_G3D_CLK=y' \
               'CONFIG_EXYNOS9610_G3D_PD=y' \
               'CONFIG_MALI_MIDGARD=y' \
               'CONFIG_EXYNOS9610_BTS=y' \
@@ -388,9 +444,15 @@ jobs:
             echo "--- DTS: G3D / Mali / Display / Panel nodes ---"
             grep -rnA 20 -E 'clock-controller@11430000|gpu@11500000|power-domain@11860000|ea8076|display-controller@148b0000|dsi@148e0000' \
               "$KDIR/arch/arm64/boot/dts/exynos/exynos9610"*.dts* "$KDIR/arch/arm64/boot/dts/exynos/exynos9611-m31.dts" 2>/dev/null | head -n 220 || true
-            echo "--- Mali: EPROBE_DEFER & clk/pd/reg lookups ---"
-            grep -rnB 4 -A 4 -E 'EPROBE_DEFER|Device initialization Deferred|devm_clk_get|of_clk_get|pm_runtime' \
-              "$KDIR/drivers/gpu/arm/midgard/platform" "$KDIR/drivers/gpu/arm/midgard/mali_kbase_core_linux.c" 2>/dev/null | head -n 160 || true
+            echo "--- Source: clk-exynos9610-g3d.c (set_rate & recalc_rate context) ---"
+            nl -ba "$KDIR/drivers/clk/samsung/clk-exynos9610-g3d.c" 2>/dev/null | sed -n '190,275p' || true
+            echo "--- Diff: clk-exynos9610-g3d.c guard ---"
+            cat "$OUT/g3d_clk_guard.diff" 2>/dev/null || echo "(no diff)"
+            echo "--- Mali: locate driver & EPROBE_DEFER ---"
+            find "$KDIR/drivers/gpu" -maxdepth 4 -iname '*mali*' -o -iname '*kbase*' 2>/dev/null | head -n 40 || true
+            grep -rnB 2 -A 2 -E 'EPROBE_DEFER|Device initialization Deferred' "$KDIR/drivers/gpu/arm" 2>/dev/null | head -n 80 || true
+            echo "--- DTS: G3D / Mali / clock-controller ---"
+            grep -rnA 12 -E 'g3d-clk|exynos9610-g3d|mali|11430000|11500000' "$KDIR/arch/arm64/boot/dts/exynos/" 2>/dev/null | head -n 120 || true
             echo "--- DRM Exynos: ea8076 / panel / fbdev refs ---"
             grep -rn -E 'ea8076|of_drm_find_panel|drm_fbdev|exynos_drm_fbdev' "$KDIR/drivers/gpu/drm/exynos" 2>/dev/null | head -n 80 || true
             echo "--- DTS: ramoops reserved-memory ---"
@@ -400,7 +462,7 @@ jobs:
           if [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
             REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE"
           elif [ "${{ inputs.builtin_mode }}" = "core_storage" ]; then
-            REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE CONFIG_PHY_SAMSUNG_UFS CONFIG_SCSI_UFS_EXYNOS CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_TZDEV CONFIG_TZDEV_SRPMB CONFIG_ION_FD2PHYS CONFIG_USB_ROLE_SWITCH CONFIG_USB_XHCI_PLATFORM CONFIG_USB_DWC3 CONFIG_USB_DWC3_EXYNOS CONFIG_USB_DWC3_OF_SIMPLE CONFIG_USB_DWC3_DUAL_ROLE CONFIG_PHY_EXYNOS5_USBDRD CONFIG_DRM_KMS_HELPER CONFIG_DRM_EXYNOS CONFIG_DRM_PANEL_SAMSUNG_EA8076 CONFIG_PHY_EXYNOS_DP_VIDEO CONFIG_PHY_EXYNOS_MIPI_VIDEO CONFIG_PHY_EXYNOS8895_MIPI CONFIG_EXYNOS_GRAPHICS_G2D CONFIG_EXYNOS_MBOX CONFIG_EXYNOS_ACPM_PROTOCOL CONFIG_I2C_EXYNOS_SPEEDY CONFIG_REGULATOR_S2MPU09 CONFIG_EXYNOS9610_G3D_PD CONFIG_MALI_MIDGARD CONFIG_EXYNOS9610_BTS"
+            REQ_LIST="CONFIG_PSTORE_RAM CONFIG_FB_SIMPLE CONFIG_FRAMEBUFFER_CONSOLE CONFIG_PHY_SAMSUNG_UFS CONFIG_SCSI_UFS_EXYNOS CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_TZDEV CONFIG_TZDEV_SRPMB CONFIG_ION_FD2PHYS CONFIG_USB_ROLE_SWITCH CONFIG_USB_XHCI_PLATFORM CONFIG_USB_DWC3 CONFIG_USB_DWC3_EXYNOS CONFIG_USB_DWC3_OF_SIMPLE CONFIG_USB_DWC3_DUAL_ROLE CONFIG_PHY_EXYNOS5_USBDRD CONFIG_DRM_KMS_HELPER CONFIG_DRM_FBDEV_EMULATION CONFIG_DRM_EXYNOS CONFIG_DRM_PANEL_SAMSUNG_EA8076 CONFIG_PHY_EXYNOS_DP_VIDEO CONFIG_PHY_EXYNOS_MIPI_VIDEO CONFIG_PHY_EXYNOS8895_MIPI CONFIG_EXYNOS_GRAPHICS_G2D CONFIG_EXYNOS_MBOX CONFIG_EXYNOS_ACPM_PROTOCOL CONFIG_I2C_EXYNOS_SPEEDY CONFIG_REGULATOR_S2MPU09 CONFIG_EXYNOS9610_G3D_CLK CONFIG_EXYNOS9610_G3D_PD CONFIG_MALI_MIDGARD CONFIG_EXYNOS9610_BTS"
           else
             REQ_LIST="CONFIG_DM_DEFAULT_KEY CONFIG_FS_ENCRYPTION CONFIG_F2FS_FS CONFIG_EROFS_FS CONFIG_PSTORE_RAM"
           fi
