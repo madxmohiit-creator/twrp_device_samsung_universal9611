@@ -1,0 +1,160 @@
+﻿---SUPER_PARTITIONS---
+Metadata version: 10.0
+Metadata size: 668 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 2
+Header flags: none
+Partition table:
+------------------------
+  Name: system
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 3782095 linear super 2048
+------------------------
+  Name: vendor
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 336503 linear super 3784192
+------------------------
+  Name: product
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 2701607 linear super 4120832
+------------------------
+  Name: odm
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 991 linear super 6822656
+------------------------
+  Name: system_ext
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 2694063 linear super 6823680
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 3784144: system (3782096 sectors)
+super: 3784192 .. 4120696: vendor (336504 sectors)
+super: 4120832 .. 6822440: product (2701608 sectors)
+super: 6822656 .. 6823648: odm (992 sectors)
+super: 6823680 .. 9517744: system_ext (2694064 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 6539968512 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: samsung_dynamic_partitions
+  Maximum size: 6832521216 bytes
+  Flags: none
+------------------------
+---BY_NAME---
+total 0
+drwxr-xr-x 2 root root  800__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 11:00 .
+drwxr-xr-x 5 root root 2300 2027-01-01 11:00 ..
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 blcmd -> /dev/block/sda11
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 boot -> /dev/block/sda12
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 bota -> /dev/block/sda5
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 cache -> /dev/block/sda28
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 cp_debug -> /dev/block/sda15
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 cpefs -> /dev/block/sdd1
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 dqmdbg -> /dev/block/sda21
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 dtbo -> /dev/block/sda10
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 efs -> /dev/block/sda1
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 keydata -> /dev/block/sda20
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 keyrefuge -> /dev/block/sda19
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 keystorage -> /dev/block/sda6
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 metadata -> /dev/block/sda24
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 misc -> /dev/block/sda18
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 nad_fw -> /dev/block/sda31
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 nad_refer -> /dev/block/sda16
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 omr -> /dev/block/sda29
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 optics -> /dev/block/sda27
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 param -> /dev/block/sda3
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 persistent -> /dev/block/sda17
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 prism -> /dev/block/sda26
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 radio -> /dev/block/sda14
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 recovery -> /dev/block/sda13
+lrwxrwxrwx 1 root root   14 2027-01-01 11:00 sda -> /dev/block/sda
+lrwxrwxrwx 1 root root   14 2027-01-01 11:00 sdb -> /dev/block/sdb
+lrwxrwxrwx 1 root root   14 2027-01-01 11:00 sdc -> /dev/block/sdc
+lrwxrwxrwx 1 root root   14 2027-01-01 11:00 sdd -> /dev/block/sdd
+lrwxrwxrwx 1 root root   14 2027-01-01 11:00 sde -> /dev/block/sde
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 sec_efs -> /dev/block/sda2
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 spu -> /dev/block/sda30
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 steady -> /dev/block/sda7
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 super -> /dev/block/sda25
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 uh -> /dev/block/sda8
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 uhcfg -> /dev/block/sda9
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 up_param -> /dev/block/sda4
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 userdata -> /dev/block/sda32
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 vbmeta -> /dev/block/sda22
+lrwxrwxrwx 1 root root   16 2027-01-01 11:00 vbmeta_samsung -> /dev/block/sda23
+---MAPPER---
+total 0
+drwxr-xr-x 3 root root  180__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 11:00 .
+drwxr-xr-x 5 root root 2300 2027-01-01 11:00 ..
+drwxr-xr-x 2 root root  160 2027-01-01 11:00 by-uuid
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 odm -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 system_ext -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 userdata -> /dev/block/dm-5
+lrwxrwxrwx 1 root root   15 2027-01-01 11:00 vendor -> /dev/block/dm-1
+---VENDOR_FSTAB---
+-rw-r--r-- 1 root root 2418__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2008-12-31 18:00 /tmp/v_chk/etc/fstab.exynos9611
+# Android fstab file.
+#<src>                  <mnt_point>         <type>    <mnt_flags and options>                               <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+system		/system		ext4		ro,barrier=1		wait,logical,first_stage_mount,readahead_size_kb=128
+system_ext	/system_ext	ext4	    ro,barrier=1		wait,logical,first_stage_mount,readahead_size_kb=128
+vendor		/vendor		erofs		ro			wait,logical,first_stage_mount,readahead_size_kb=128
+product		/product	ext4		ro,errors=panic		wait,logical,first_stage_mount,readahead_size_kb=128
+odm		/odm		erofs		ro		wait,logical,first_stage_mount,readahead_size_kb=128
+
+/dev/block/by-name/recovery     /recovery       emmc    defaults defaults
+/dev/block/by-name/boot         /boot           emmc    defaults defaults
+/dev/block/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check,fsverity,metadata_csum
+/dev/block/by-name/vbmeta       /vbmeta         emmc    defaults first_stage_mount
+
+/dev/block/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/userdata       /data                   f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/metadata_encryption,fscompress,readahead_size_kb=128
+/dev/block/by-name/efs	        /mnt/vendor/efs	        ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/cpefs	/mnt/vendor/cpefs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check,nofail
+/dev/block/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+
+/devices/platform/13550000.dwmmc2/mmc_host/*                         auto        vfat    defaults    voldmanaged=sdcard:auto,encryptable=userdata
+/devices/platform/13200000.usb/13200000.dwc3/xhci-hcd.2.auto/usb*    auto        auto    defaults    voldmanaged=usb:auto
+
+/dev/block/zram0	none		swap	defaults	zramsize=50%
+---VENDOR_MODULES---
+ls: /tmp/v_chk/lib/modules/: No such file or directory
+ro.product.vendor.device=f41
+ro.product.vendor.model=SM-F415F
+ro.vendor.build.fingerprint=samsung/f41dd/f41:12/SP1A.210812.016/F415FXXS2CVK1:user/release-keys
+---RAMDISK_CHECK---
+ls: /sbin/magiskboot: No such file or directory
+-rwxr-xr-x 1 root root 1227600__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 1969-12-31 19:00 /system/bin/magiskboot

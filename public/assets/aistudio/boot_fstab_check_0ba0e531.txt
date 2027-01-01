@@ -1,0 +1,1 @@
+﻿fstab.exynos9611:9:vendor_dlkm	/vendor_dlkm	erofs		ro			wait,logical,first_stage_mount,readahead_size_kb=128

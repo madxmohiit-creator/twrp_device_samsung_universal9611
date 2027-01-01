@@ -11,7 +11,7 @@ on:
       builtin_mode:
         description: "all_builtin = flip all =m to =y; core_storage = minimal_test + UFS/encryption + on-screen initcall debug; minimal_test = keep =m unloaded; upstream_modules = keep =m + vendor_dlkm.img"
         required: true
-        default: "all_builtin"
+        default: "core_storage"
         type: choice
         options:
           - all_builtin
@@ -27,7 +27,7 @@ on:
           - "0x000000ff"
           - "0x00000000"
       pack_ak3:
-        description: "Pack experimental F41 AnyKernel3 zip (no vendor_dlkm in all_builtin mode)"
+        description: "Pack experimental F41 AnyKernel3 zip (non-upstream_modules modes strip vendor_dlkm from fstab.exynos9611)"
         required: true
         default: "true"
         type: choice
@@ -83,21 +83,32 @@ jobs:
             ccache-k612-f41-${{ inputs.kernel_ref }}-
             ccache-k612-f41-
 
-      - name: Clone 6.12 driver base & download Clang r536225
+      - name: Cache AOSP Clang r536225
+        id: cache-clang
+        uses: actions/cache@v4
+        with:
+          path: ~/clang-r536225
+          key: clang-r536225-linux-x86
+
+      - name: Clone 6.12 driver base & ensure Clang r536225
         run: |
-          rm -rf "$HOME/k612" "$HOME/clang-r536225" "$HOME/k612-out" /tmp/clang-r536225.tar.gz
+          rm -rf "$HOME/k612" "$HOME/k612-out" /tmp/clang-r536225.tar.gz
           mkdir -p "$HOME/clang-r536225" "$HOME/k612-out" "$HOME/k612-ccache"
 
-          git clone --depth=1 -b "${{ inputs.kernel_ref }}" \
+          git clone --depth=1 --single-branch -b "${{ inputs.kernel_ref }}" \
             https://github.com/Parbindar7/kernel_samsung_universal9611-6.12.git \
             "$HOME/k612"
 
-          echo "=== Downloading AOSP clang-r536225 ==="
-          curl -fsSL \
-            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r536225.tar.gz" \
-            -o /tmp/clang-r536225.tar.gz
-          tar -xzf /tmp/clang-r536225.tar.gz -C "$HOME/clang-r536225"
-          rm -f /tmp/clang-r536225.tar.gz
+          if [ -x "$HOME/clang-r536225/bin/clang" ]; then
+            echo "=== Using cached AOSP clang-r536225 ==="
+          else
+            echo "=== Downloading AOSP clang-r536225 ==="
+            curl -fsSL \
+              "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/main/clang-r536225.tar.gz" \
+              -o /tmp/clang-r536225.tar.gz
+            tar -xzf /tmp/clang-r536225.tar.gz -C "$HOME/clang-r536225"
+            rm -f /tmp/clang-r536225.tar.gz
+          fi
 
           "$HOME/clang-r536225/bin/clang" --version | head -n 2
           git -C "$HOME/k612" rev-parse HEAD
@@ -335,8 +346,16 @@ jobs:
           OUT="$HOME/k612-out"
           export PATH="$HOME/clang-r536225/bin:$PATH"
           export CCACHE_DIR="$HOME/k612-ccache"
-          ccache -M 4G
+          export CCACHE_BASEDIR="$HOME"
+          export CCACHE_NOHASHDIR=1
+          export CCACHE_COMPILERCHECK="%compiler% -v"
+          export CCACHE_SLOPPINESS=file_macro,time_macros,locale,include_file_mtime,include_file_ctime
+          export KBUILD_BUILD_TIMESTAMP="Thu Jan 1 00:00:00 UTC 2026"
+          export KBUILD_BUILD_USER="f41"
+          export KBUILD_BUILD_HOST="builder"
+          ccache -M 3G
           ccache -o compression=true
+          ccache -z
           cd "$KDIR"
 
           if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "core_storage" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
@@ -379,7 +398,7 @@ jobs:
           if [ "${{ inputs.pack_ak3 }}" = "true" ]; then
             if [ "${{ inputs.builtin_mode }}" = "all_builtin" ] || [ "${{ inputs.builtin_mode }}" = "core_storage" ] || [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then
               python3 - "${{ inputs.builtin_mode }}" <<'PY'
-          import os, sys, zipfile
+          import os, re, sys, zipfile
           from datetime import datetime, timezone
           from pathlib import Path
 
@@ -393,18 +412,41 @@ jobs:
           ak3 = Path.home() / "k612/kernel-6.12/AnyKernel3"
           out_dir = Path(os.environ["GITHUB_WORKSPACE"]) / "output-612"
           zip_path = out_dir / f"F41-6.12-{tag}-{datetime.now(timezone.utc).strftime('%Y%m%d')}.zip"
+
+          # Option A: replace upstream vendor_dlkm fstab injection with cleanup
+          # so boot.img's ramdisk stops failing DM_DEV_STATUS for vendor_dlkm.
+          ak_sh_raw = (ak3 / "anykernel.sh").read_text(encoding="utf-8")
+          pattern = re.compile(
+              r'for fstab in "\$RAMDISK/fstab\.exynos9611" "\$RAMDISK/first_stage_ramdisk/fstab\.exynos9611"; do\s*.*?done;',
+              re.S,
+          )
+          replacement = (
+              'for fstab in "$RAMDISK/fstab.exynos9611" "$RAMDISK/first_stage_ramdisk/fstab.exynos9611"; do\n'
+              '  if [ -f "$fstab" ] && grep -q \'^vendor_dlkm[[:space:]]\' "$fstab"; then\n'
+              '    ui_print "- Removing leftover vendor_dlkm entry from $fstab";\n'
+              '    sed -i \'/^vendor_dlkm[[:space:]]/d\' "$fstab";\n'
+              '  fi;\n'
+              'done;'
+          )
+          ak_sh, count = pattern.subn(replacement, ak_sh_raw, count=1)
+          assert count == 1, f"Expected 1 vendor_dlkm fstab block in anykernel.sh, found {count}"
+          assert "Adding vendor_dlkm" not in ak_sh, "Failed to strip vendor_dlkm injection from anykernel.sh"
+          assert "/^vendor[[:space:]]/a" not in ak_sh, "Failed to strip vendor_dlkm sed append from anykernel.sh"
+          print("=== Patched anykernel.sh fstab block ===")
+          print(replacement)
+
           base_files = [
               "META-INF/com/google/android/update-binary",
               "META-INF/com/google/android/updater-script",
               "tools/ak3-core.sh",
               "tools/busybox",
               "tools/magiskboot",
-              "anykernel.sh",
               "version",
           ]
-          with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+          with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
               for rel in base_files:
                   zf.write(ak3 / rel, arcname=rel)
+              zf.writestr("anykernel.sh", ak_sh)
               zf.write(out_dir / "Image", arcname="Image")
               zf.write(out_dir / "exynos9611-f41.dtb.img", arcname="dtb")
               zf.write(out_dir / "dtbo-f41.img", arcname="dtbo.img")
