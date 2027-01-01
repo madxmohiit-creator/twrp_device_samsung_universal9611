@@ -295,6 +295,10 @@ jobs:
               exit 1
             }
           done
+          grep -q '^# CONFIG_EFI is not set$' "$OUT/.config" || {
+            echo "ERROR: CONFIG_EFI must be disabled (# CONFIG_EFI is not set) for Galaxy F41 S-Boot!"
+            exit 1
+          }
 
       - name: Compile F41 6.12 Image, DTB, & DTBO
         run: |
