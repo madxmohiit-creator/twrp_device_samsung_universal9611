@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: "Target device (f41 verified; m31, m21, m21s untested on hardware)"
+        description: "Target device (f41 verified; m31/m21/m21s/m31s/a51 untested; all = matrix build)"
         required: true
         default: "f41"
         type: choice
@@ -13,6 +13,9 @@ on:
           - m31
           - m21
           - m21s
+          - m31s
+          - a51
+          - all
       kernel_branch:
         description: "Parbindar7 kernel branch (lineage-23.2 keeps ION + dm-default-key matching proven dtbo/dtb)"
         required: true
@@ -45,20 +48,48 @@ on:
         options:
           - everline
           - prebuilt
+      vbmeta_flags:
+        description: "Disabled vbmeta.img flags (1 = HASHTREE_DISABLED [F41 verified]; 3 = also disable verification)"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "3"
 
 permissions:
   contents: write
 
 jobs:
+  resolve:
+    runs-on: ubuntu-22.04
+    outputs:
+      devices: ${{ steps.set.outputs.devices }}
+    steps:
+      - id: set
+        run: |
+          if [ "${{ inputs.device }}" = "all" ]; then
+            echo 'devices=["f41","m31","m21","m21s","m31s","a51"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'devices=["${{ inputs.device }}"]' >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: resolve
     runs-on: ubuntu-22.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ${{ fromJSON(needs.resolve.outputs.devices) }}
     env:
-      DEVICE: ${{ inputs.device }}
-      MODEL: ${{ inputs.device == 'm31' && 'SM-M315F' || (inputs.device == 'm21' && 'SM-M215F' || 'SM-F415F') }}
-      DEVICE_LABEL: ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime' || (inputs.device == 'm21' && 'Galaxy M21' || (inputs.device == 'm21s' && 'Galaxy M21s' || 'Galaxy F41')) }}
-      DEFCONFIG: exynos9611-${{ inputs.device == 'm21s' && 'f41' || inputs.device }}_defconfig
-      TW_PREBUILT_REPO: TeamWin/android_device_samsung_${{ inputs.device == 'm21s' && 'f41' || inputs.device }}
+      DEVICE: ${{ matrix.device }}
+      MODEL: ${{ matrix.device == 'm31' && 'SM-M315F' || (matrix.device == 'm21' && 'SM-M215F' || (matrix.device == 'm31s' && 'SM-M317F' || (matrix.device == 'a51' && 'SM-A515F' || 'SM-F415F'))) }}
+      DEVICE_LABEL: ${{ matrix.device == 'm31' && 'Galaxy M31 / M31 Prime' || (matrix.device == 'm21' && 'Galaxy M21' || (matrix.device == 'm21s' && 'Galaxy M21s' || (matrix.device == 'm31s' && 'Galaxy M31s' || (matrix.device == 'a51' && 'Galaxy A51' || 'Galaxy F41')))) }}
+      DEFCONFIG: exynos9611-${{ matrix.device == 'm21s' && 'f41' || matrix.device }}_defconfig
+      TW_PREBUILT_REPO: TeamWin/android_device_samsung_${{ matrix.device == 'm21s' && 'f41' || matrix.device }}
+      VBMETA_FLAGS: ${{ inputs.vbmeta_flags }}
+      VBMETA_SHA256: ${{ inputs.vbmeta_flags == '3' && '180f57b63f4cf9ec577b346e3969b258af3d61fb14d119afe03290c4e44ab042' || 'aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a' }}
 
     steps:
       - name: Free up disk space
@@ -99,11 +130,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/twrp/out/.ccache
-          key: ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-${{ github.run_id }}
+          key: ccache-twrp-${{ matrix.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-${{ github.run_id }}
           restore-keys: |
-            ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-
-            ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-
-            ccache-twrp-${{ inputs.device }}-v2-
+            ccache-twrp-${{ matrix.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-
+            ccache-twrp-${{ matrix.device }}-v2-${{ inputs.kernel_branch }}-
+            ccache-twrp-${{ matrix.device }}-v2-
             ccache-twrp-f41-v2-
 
       - name: Checkout repository
@@ -533,7 +564,7 @@ jobs:
           fi
           echo "=== Verifying recovery.img Boot Header v2, recovery_dtbo & dtb dt_table_header ==="
           python3 - <<'PY'
-          import struct, sys
+          import os, struct, sys
           with open("recovery.img", "rb") as f:
               hdr = f.read(2048)
               magic = hdr[:8]
@@ -569,7 +600,9 @@ jobs:
                   print(f"  dtbo[{idx}] custom0=0x{c0:08x} custom1=0x{c1:08x}")
               dtb_c1 = struct.unpack(">I", dtb_hdr[52:56])[0]
               print(f"dtb           magic={dtb_hdr[:4].hex()} custom1=0x{dtb_c1:08x}")
-              assert dtb_c1 == 0x000000ff, f"Unexpected dtb custom1=0x{dtb_c1:08x} (expected 0x000000ff)!"
+              device = os.environ["DEVICE"]
+              expected_c1 = 0xff000000 if device == "a51" else 0x000000ff
+              assert dtb_c1 == expected_c1, f"Unexpected dtb custom1=0x{dtb_c1:08x} for {device} (expected 0x{expected_c1:08x})!"
           print("Boot Image v2 header, ramdisk <16 MiB, recovery_dtbo, and dtb dt_table_header verified!")
           PY
           if [ "${{ inputs.enable_crypto }}" = "true" ]; then
@@ -706,24 +739,27 @@ jobs:
           done
           echo "EFS/CPEFS, MTP ConfigFS, and dmctl checks passed!"
 
-          echo "=== Generating verified 256-byte disabled vbmeta.img (flags=1, avbtool 1.2.0) ==="
+          echo "=== Generating verified 256-byte disabled vbmeta.img (flags=${VBMETA_FLAGS}, avbtool 1.2.0) ==="
           python3 - <<'PY'
-          import hashlib, struct
+          import hashlib, os, struct
           from pathlib import Path
+
+          flags = int(os.environ["VBMETA_FLAGS"])
+          expected = os.environ["VBMETA_SHA256"]
+          assert flags in (1, 3), f"Unsupported vbmeta flags: {flags}"
 
           hdr = bytearray(256)
           hdr[0:4] = b"AVB0"
           struct.pack_into(">II", hdr, 4, 1, 0)     # required_libavb_version = 1.0
           struct.pack_into(">Q", hdr, 112, 0)       # rollback_index = 0
-          struct.pack_into(">I", hdr, 120, 1)       # flags = 1 (HASHTREE_DISABLED)
+          struct.pack_into(">I", hdr, 120, flags)   # 1=HASHTREE_DISABLED, 3=+VERIFICATION_DISABLED
           rel = b"avbtool 1.2.0"
           hdr[128:128 + len(rel)] = rel
 
-          expected = "aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a"
           digest = hashlib.sha256(hdr).hexdigest()
           assert digest == expected, f"Unexpected vbmeta sha256: {digest} (expected {expected})"
           Path("vbmeta.img").write_bytes(hdr)
-          print(f"vbmeta.img: {len(hdr)} bytes, sha256={digest}")
+          print(f"vbmeta.img: {len(hdr)} bytes, flags={flags}, sha256={digest}")
           PY
 
           tar -H ustar -c recovery.img > "twrp_${DEVICE}.tar"
@@ -741,29 +777,29 @@ jobs:
       - name: Upload TWRP artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: twrp-${{ inputs.device }}-recovery
+          name: twrp-${{ matrix.device }}-recovery
           path: |
             output/recovery.img
             output/vbmeta.img
-            output/twrp_${{ inputs.device }}.tar.md5
-            output/twrp_${{ inputs.device }}_with_vbmeta.tar.md5
+            output/twrp_${{ matrix.device }}.tar.md5
+            output/twrp_${{ matrix.device }}_with_vbmeta.tar.md5
           retention-days: 14
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: twrp-${{ inputs.device }}-build-${{ github.run_number }}
-          name: TWRP 12.1 ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime' || (inputs.device == 'm21' && 'Galaxy M21' || (inputs.device == 'm21s' && 'Galaxy M21s' || 'Galaxy F41')) }} (Build #${{ github.run_number }})
+          tag_name: twrp-${{ matrix.device }}-build-${{ github.run_number }}
+          name: TWRP 12.1 ${{ env.DEVICE_LABEL }} (Build #${{ github.run_number }})
           body: |
-            Automated TWRP 12.1 build for **Samsung ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime (`SM-M315F`)' || (inputs.device == 'm21' && 'Galaxy M21 (`SM-M215F`)' || (inputs.device == 'm21s' && 'Galaxy M21s (`SM-F415F`)' || 'Galaxy F41 (`SM-F415F`)')) }}**.
-            ${{ inputs.device == 'f41' && '- **Status: Verified on real SM-F415F hardware.**' || '- **Status: UNTESTED on real hardware** (ported from verified F41 tree; follow `TESTER_GUIDE.md` and keep a stock recovery/AP backup ready).' }}
+            Automated TWRP 12.1 build for **Samsung ${{ env.DEVICE_LABEL }} (`${{ env.MODEL }}`)**.
+            ${{ matrix.device == 'f41' && '- **Status: Verified on real SM-F415F hardware.**' || '- **Status: UNTESTED on real hardware** (ported from verified F41 tree; follow `TESTER_GUIDE.md` and keep a stock recovery/AP backup ready).' }}
             - Kernel source: `${{ inputs.kernel_source }}` (`${{ inputs.kernel_branch }}`, `${{ env.DEFCONFIG }}`)
             - TEEGRIS `/data` decryption (`enable_crypto`): `${{ inputs.enable_crypto }}`
-            - Included disabled `vbmeta.img` (`256` bytes, SHA-256 `aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a`)
-            - Flash `twrp_${{ inputs.device }}.tar.md5` (recovery only) or `twrp_${{ inputs.device }}_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) in Odin **AP** slot (with Auto Reboot unchecked).
-          make_latest: "true"
+            - Included disabled `vbmeta.img` (`256` bytes, `flags=${{ env.VBMETA_FLAGS }}`, SHA-256 `${{ env.VBMETA_SHA256 }}`)
+            - Flash `twrp_${{ matrix.device }}.tar.md5` (recovery only) or `twrp_${{ matrix.device }}_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) in Odin **AP** slot (with Auto Reboot unchecked).
+          make_latest: ${{ (inputs.device != 'all' || matrix.device == 'f41') && 'true' || 'false' }}
           files: |
             output/recovery.img
             output/vbmeta.img
-            output/twrp_${{ inputs.device }}.tar.md5
-            output/twrp_${{ inputs.device }}_with_vbmeta.tar.md5
+            output/twrp_${{ matrix.device }}.tar.md5
+            output/twrp_${{ matrix.device }}_with_vbmeta.tar.md5
