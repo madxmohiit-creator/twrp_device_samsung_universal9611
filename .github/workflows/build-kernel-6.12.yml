@@ -362,10 +362,39 @@ jobs:
             done
             echo "--- Remaining =m symbols ---"
             grep -E '^CONFIG_[A-Z0-9_]+=m$' "$OUT/.config" || echo "(none)"
+            echo "--- Key DRM / Panel / FBDev Symbols ---"
+            for sym in \
+              CONFIG_DRM \
+              CONFIG_DRM_MIPI_DSI \
+              CONFIG_DRM_PANEL \
+              CONFIG_DRM_FBDEV_EMULATION \
+              CONFIG_DRM_EXYNOS_DECON \
+              CONFIG_DRM_EXYNOS_DSI \
+              CONFIG_DRM_EXYNOS_FIMD \
+              CONFIG_DRM_EXYNOS_DP \
+              CONFIG_DRM_EXYNOS_DPI \
+              CONFIG_DRM_EXYNOS_G2D \
+              CONFIG_DRM_SAMSUNG_DSIM; do
+              grep -E "^(${sym}=|# ${sym} is not set)" "$OUT/.config" || echo "$sym=<absent>"
+            done
             echo "--- Kconfig check: EXYNOS9610_G3D_CLK ---"
             grep -rnA 10 'config EXYNOS9610_G3D_CLK$' "$KDIR/drivers/clk" "$KDIR/drivers/soc" 2>/dev/null || true
-            echo "--- Source check: exynos9610_g3d_clk_probe ---"
-            grep -rnA 45 'exynos9610_g3d_clk_probe(' "$KDIR/drivers/clk/samsung" 2>/dev/null || true
+            echo "--- Source: clk-exynos9610-g3d.c (probe + tail) ---"
+            nl -ba "$KDIR/drivers/clk/samsung/clk-exynos9610-g3d.c" 2>/dev/null | sed -n '315,460p' || true
+            echo "--- Source: clk-exynos9610-g3d.c (pm_runtime/pd/clk refs) ---"
+            grep -nE 'pm_runtime|power_domain|genpd|clk_register|of_device_id|G3D_PLL_CON0' "$KDIR/drivers/clk/samsung/clk-exynos9610-g3d.c" 2>/dev/null || true
+            echo "--- Source: exynos9610-g3d-pd.c ---"
+            nl -ba "$KDIR/drivers/soc/samsung/exynos9610-g3d-pd.c" 2>/dev/null | sed -n '1,200p' || true
+            echo "--- DTS: G3D / Mali / Display / Panel nodes ---"
+            grep -rnA 20 -E 'clock-controller@11430000|gpu@11500000|power-domain@11860000|ea8076|display-controller@148b0000|dsi@148e0000' \
+              "$KDIR/arch/arm64/boot/dts/exynos/exynos9610"*.dts* "$KDIR/arch/arm64/boot/dts/exynos/exynos9611-m31.dts" 2>/dev/null | head -n 220 || true
+            echo "--- Mali: EPROBE_DEFER & clk/pd/reg lookups ---"
+            grep -rnB 4 -A 4 -E 'EPROBE_DEFER|Device initialization Deferred|devm_clk_get|of_clk_get|pm_runtime' \
+              "$KDIR/drivers/gpu/arm/midgard/platform" "$KDIR/drivers/gpu/arm/midgard/mali_kbase_core_linux.c" 2>/dev/null | head -n 160 || true
+            echo "--- DRM Exynos: ea8076 / panel / fbdev refs ---"
+            grep -rn -E 'ea8076|of_drm_find_panel|drm_fbdev|exynos_drm_fbdev' "$KDIR/drivers/gpu/drm/exynos" 2>/dev/null | head -n 80 || true
+            echo "--- DTS: ramoops reserved-memory ---"
+            grep -rnA 10 -E 'ramoops' "$KDIR/arch/arm64/boot/dts/exynos/exynos9610"*.dts* "$KDIR/arch/arm64/boot/dts/exynos/exynos9611-m31.dts" 2>/dev/null | head -n 40 || true
           } | tee "$AUDIT"
 
           if [ "${{ inputs.builtin_mode }}" = "minimal_test" ]; then

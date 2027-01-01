@@ -1,0 +1,186 @@
+target=f41 (SM-F415F)
+kernel_ref=release (d8279698c800)
+builtin_mode=core_storage
+dtbo_hw_rev_end=0x000000ff
+localversion=-android16-6-f41-gd8279698c800-4k
+dts_source=derived_from_m31
+--- Applied Patches ---
+0001-f41-builtin-sec-class.patch
+--- tzdev Node Audit ---
+  WARN MISSING s5p-smem in drivers/
+  OK   tzic -> /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s3c64xx.c /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s5pv210.c 
+  WARN MISSING iccc_ready in drivers/
+  OK   tzdev -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/ion_fd2phys_v1.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_cma.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.h 
+  OK   tziwsock -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c 
+  OK   tziwshmem -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c 
+  OK   tzirs -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/Makefile 
+--- Key F41 / Android 17 / TEEGRIS / Debug Symbols ---
+CONFIG_DM_DEFAULT_KEY=y
+CONFIG_FS_ENCRYPTION=y
+CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_F2FS_FS=y
+CONFIG_EROFS_FS=y
+CONFIG_BPF_JIT=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PANIC_TIMEOUT=10
+CONFIG_FB_SIMPLE=y
+CONFIG_FRAMEBUFFER_CONSOLE=y
+# CONFIG_EFI is not set
+CONFIG_EFI_STUB=<absent>
+CONFIG_CMDLINE="ignore_loglevel initcall_debug loglevel=7 log_buf_len=4M loop.max_part=7 androidboot.super_partition=super androidboot.boot_devices=13520000.ufs androidboot.usbcontroller=13200000.dwc3 clk_ignore_unused reserve-fimc=0 fw_devlink=permissive console=tty0"
+CONFIG_TZDEV=y
+CONFIG_TZDEV_SRPMB=y
+CONFIG_ION_FD2PHYS=y
+CONFIG_EXYNOS_MBOX=y
+CONFIG_EXYNOS_ACPM_PROTOCOL=y
+CONFIG_I2C_EXYNOS_SPEEDY=y
+CONFIG_REGULATOR_S2MPU09=y
+# CONFIG_EXYNOS9610_G3D_CLK is not set
+CONFIG_EXYNOS9610_G3D_PD=y
+CONFIG_MALI_MIDGARD=y
+CONFIG_EXYNOS9610_BTS=y
+CONFIG_SCSI_UFS_EXYNOS=y
+CONFIG_DRM_KMS_HELPER=y
+CONFIG_DRM_EXYNOS=y
+CONFIG_DRM_PANEL_SAMSUNG_EA8076=y
+CONFIG_PHY_EXYNOS_DP_VIDEO=y
+CONFIG_PHY_EXYNOS_MIPI_VIDEO=y
+CONFIG_PHY_EXYNOS8895_MIPI=y
+CONFIG_EXYNOS_GRAPHICS_G2D=y
+CONFIG_TOUCHSCREEN_MELFAS_MSS100=m
+CONFIG_USB_ROLE_SWITCH=y
+CONFIG_USB_XHCI_PLATFORM=y
+CONFIG_USB_DWC3=y
+CONFIG_USB_DWC3_EXYNOS=y
+CONFIG_USB_DWC3_OF_SIMPLE=y
+CONFIG_USB_DWC3_DUAL_ROLE=y
+# CONFIG_USB_DWC3_HOST is not set
+CONFIG_USB_DWC3_OTG=<absent>
+CONFIG_PHY_EXYNOS5_USBDRD=y
+CONFIG_SND_USB_AUDIO=y
+CONFIG_EXYNOS9610_PM=y
+CONFIG_EXYNOS_PM_QOS=y
+CONFIG_MUIC_SM5713=m
+CONFIG_CHARGER_SM5713=m
+CONFIG_BATTERY_SM5713=m
+--- Remaining =m symbols ---
+CONFIG_ARM_EXYNOS_ACPM_DVFS=m
+CONFIG_EXYNOS9610_CPUCLK=m
+CONFIG_EXYNOS9610_INPUT_BOOST=m
+CONFIG_EXYNOS9610_UFC=m
+CONFIG_TCP_CONG_BIC=m
+CONFIG_TCP_CONG_WESTWOOD=m
+CONFIG_TCP_CONG_HTCP=m
+CONFIG_RT_REGMAP=m
+CONFIG_SCSC_WLAN=m
+CONFIG_TOUCHSCREEN_MELFAS_MSS100=m
+CONFIG_HW_RANDOM=m
+CONFIG_HW_RANDOM_EXYNOS=m
+CONFIG_HW_RANDOM_ARM_SMCCC_TRNG=m
+CONFIG_I2C_EXYNOS5=m
+CONFIG_I2C_S3C2410=m
+CONFIG_SPI_S3C64XX=m
+CONFIG_POWER_RESET_EXYNOS9610=m
+CONFIG_MUIC_SM5713=m
+CONFIG_USBPD_SM5713=m
+CONFIG_CHARGER_SM5713=m
+CONFIG_BATTERY_SM5713=m
+CONFIG_EXYNOS9610_TMU=m
+CONFIG_WATCHDOG_CORE=m
+CONFIG_S3C2410_WATCHDOG=m
+CONFIG_V4L2_MEM2MEM_DEV=m
+CONFIG_RADIO_S5E9610=m
+CONFIG_RADIO_S610=m
+CONFIG_VIDEO_EXYNOS_MFC=m
+CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS=m
+CONFIG_VIDEO_EXYNOS_FIMC_IS2=m
+CONFIG_VIDEO_EXYNOS_SCALER=m
+CONFIG_VIDEO_EXYNOS_SMFC=m
+CONFIG_VIDEOBUF2_CORE=m
+CONFIG_VIDEOBUF2_V4L2=m
+CONFIG_VIDEOBUF2_MEMOPS=m
+CONFIG_VIDEOBUF2_DMA_SG=m
+CONFIG_SND_SOC_SAMSUNG_VOGUE_RT5665=m
+CONFIG_SND_SOC_RL6231=m
+CONFIG_SND_RICHTEK_SPM=m
+CONFIG_SND_SOC_RT5510=m
+CONFIG_SND_SOC_RT5665=m
+CONFIG_MMC_DW_EXYNOS=m
+CONFIG_LEDS_SM5713=m
+CONFIG_RTC_DRV_S2MPU09=m
+CONFIG_RTC_DRV_S3C=m
+CONFIG_EXYNOS_CLKOUT=m
+CONFIG_EXYNOS_CHIPID=m
+CONFIG_EXYNOS_USI=m
+CONFIG_EXYNOS9610_CPUHP=m
+CONFIG_ARM_EXYNOS9610_DEVFREQ=m
+CONFIG_EXYNOS_ADC=m
+CONFIG_SEC_VIBRATOR=m
+CONFIG_DC_VIBRATOR=m
+CONFIG_SENSORS_SSP=m
+CONFIG_SENSORS_A96T3X6=m
+--- Kconfig check: EXYNOS9610_G3D_CLK ---
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig:106:config EXYNOS9610_G3D_CLK
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-107-	tristate "Exynos 9610/9611 G3D PLL and voltage scaling"
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-108-	depends on ARCH_EXYNOS || COMPILE_TEST
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-109-	depends on EXYNOS_ACPM_PROTOCOL
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-110-	help
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-111-	  Clock and BUCK5 voltage scaling driver for the Exynos 9610/9611
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-112-	  CMU_G3D PLL (PLL_1052X).
+--- Source check: exynos9610_g3d_clk_probe ---
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c:317:static int exynos9610_g3d_clk_probe(struct platform_device *pdev)
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-318-{
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-319-	struct device *dev = &pdev->dev;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-320-	struct exynos9610_g3d_clk *g3d;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-321-	struct clk_init_data init = {};
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-322-	struct device_node *pmic_np;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-323-	int ret;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-324-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-325-	g3d = devm_kzalloc(dev, sizeof(*g3d), GFP_KERNEL);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-326-	if (!g3d)
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-327-		return -ENOMEM;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-328-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-329-	g3d->dev = dev;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-330-	mutex_init(&g3d->lock);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-331-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-332-	g3d->base = devm_platform_ioremap_resource(pdev, 0);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-333-	if (IS_ERR(g3d->base))
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-334-		return PTR_ERR(g3d->base);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-335-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-336-	pmic_np = of_parse_phandle(dev->of_node, "samsung,pmic", 0);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-337-	if (!pmic_np)
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-338-		pmic_np = of_find_compatible_node(NULL, NULL,
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-339-						  "samsung,s2mpu09-pmic");
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-340-	if (pmic_np) {
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-341-		g3d->acpm = devm_acpm_get_by_node(dev, pmic_np->parent);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-342-		of_node_put(pmic_np);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-343-		if (IS_ERR(g3d->acpm)) {
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-344-			if (PTR_ERR(g3d->acpm) == -EPROBE_DEFER)
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-345-				return -EPROBE_DEFER;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-346-			dev_warn(dev, "ACPM lookup failed (%ld); G3D voltage scaling disabled\n",
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-347-				 PTR_ERR(g3d->acpm));
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-348-			g3d->acpm = NULL;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-349-		}
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-350-	}
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-351-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-352-	g3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-353-	g3d->cur_uv = g3d_uv_for_hz(g3d->cur_hz);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-354-	if (g3d->acpm && g3d->acpm->ops.pmic_ops.read_reg) {
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-355-		u8 b5_val = 0;
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-356-
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-357-		ret = g3d->acpm->ops.pmic_ops.read_reg(g3d->acpm, G3D_PMIC_CHAN,
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-358-						       G3D_PMIC_TYPE,
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-359-						       G3D_BUCK5_REG, 0,
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-360-						       &b5_val);
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-361-		if (!ret)
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c-362-			g3d->cur_uv = G3D_BUCK_MIN_UV + b5_val * G3D_BUCK_STEP_UV;
+--- Artifact Sizes & Image Header ---
+-rwxr-xr-x 1 runner runner  35M Jan  1 19:41 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/Image
+-rw-r--r-- 1 runner runner  204 Jan  1 19:41 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/dtbo-f41.img
+-rw-r--r-- 1 runner runner 113K Jan  1 19:41 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/exynos9611-f41.dtb.img
+Image magic=b'ARMd' text_offset=0x0 image_size=0x27f0000 (39.94 MiB) flags=0xa
+DTB   magic=d7b7ab1e total=115098 entries=1 c0=0x00000000 c1=0x000000ff
