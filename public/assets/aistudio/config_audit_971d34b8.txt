@@ -1,0 +1,901 @@
+target=f41 (SM-F415F)
+kernel_ref=release (d8279698c800)
+builtin_mode=core_storage
+dtbo_hw_rev_end=0x000000ff
+localversion=-android16-6-f41-gd8279698c800-4k
+dts_source=derived_from_m31
+--- Applied Patches ---
+0001-f41-builtin-sec-class.patch
+--- tzdev Node Audit ---
+  WARN MISSING s5p-smem in drivers/
+  OK   tzic -> /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s3c64xx.c /home/runner/k612/kernel-6.12/drivers/clk/samsung/clk-s5pv210.c 
+  WARN MISSING iccc_ready in drivers/
+  OK   tzdev -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/ion_fd2phys_v1.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_cma.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.h 
+  OK   tziwsock -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tz_uiwsock.c 
+  OK   tziwshmem -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/umem.c 
+  OK   tzirs -> /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.c /home/runner/k612/kernel-6.12/drivers/misc/tzdev/tzirs.h /home/runner/k612/kernel-6.12/drivers/misc/tzdev/Makefile 
+--- Key F41 / Android 17 / TEEGRIS / Debug Symbols ---
+CONFIG_DM_DEFAULT_KEY=y
+CONFIG_FS_ENCRYPTION=y
+CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_F2FS_FS=y
+CONFIG_EROFS_FS=y
+CONFIG_BPF_JIT=y
+CONFIG_PSTORE=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_PSTORE_RAM=y
+CONFIG_PANIC_TIMEOUT=10
+CONFIG_FB_SIMPLE=y
+CONFIG_FRAMEBUFFER_CONSOLE=y
+# CONFIG_EFI is not set
+CONFIG_EFI_STUB=<absent>
+CONFIG_CMDLINE="ignore_loglevel initcall_debug loglevel=7 log_buf_len=4M loop.max_part=7 androidboot.super_partition=super androidboot.boot_devices=13520000.ufs androidboot.usbcontroller=13200000.dwc3 clk_ignore_unused reserve-fimc=0 fw_devlink=permissive console=tty0"
+CONFIG_TZDEV=y
+CONFIG_TZDEV_SRPMB=y
+CONFIG_ION_FD2PHYS=y
+CONFIG_EXYNOS_MBOX=y
+CONFIG_EXYNOS_ACPM_PROTOCOL=y
+CONFIG_I2C_EXYNOS_SPEEDY=y
+CONFIG_REGULATOR_S2MPU09=y
+CONFIG_EXYNOS9610_G3D_CLK=y
+CONFIG_EXYNOS9610_G3D_PD=y
+CONFIG_MALI_MIDGARD=y
+CONFIG_EXYNOS9610_BTS=y
+CONFIG_SCSI_UFS_EXYNOS=y
+CONFIG_DRM_KMS_HELPER=y
+CONFIG_DRM_EXYNOS=y
+CONFIG_DRM_PANEL_SAMSUNG_EA8076=y
+CONFIG_PHY_EXYNOS_DP_VIDEO=y
+CONFIG_PHY_EXYNOS_MIPI_VIDEO=y
+CONFIG_PHY_EXYNOS8895_MIPI=y
+CONFIG_EXYNOS_GRAPHICS_G2D=y
+CONFIG_TOUCHSCREEN_MELFAS_MSS100=m
+CONFIG_USB_ROLE_SWITCH=y
+CONFIG_USB_XHCI_PLATFORM=y
+CONFIG_USB_DWC3=y
+CONFIG_USB_DWC3_EXYNOS=y
+CONFIG_USB_DWC3_OF_SIMPLE=y
+CONFIG_USB_DWC3_DUAL_ROLE=y
+# CONFIG_USB_DWC3_HOST is not set
+CONFIG_USB_DWC3_OTG=<absent>
+CONFIG_PHY_EXYNOS5_USBDRD=y
+CONFIG_SND_USB_AUDIO=y
+CONFIG_EXYNOS9610_PM=y
+CONFIG_EXYNOS_PM_QOS=y
+CONFIG_MUIC_SM5713=m
+CONFIG_CHARGER_SM5713=m
+CONFIG_BATTERY_SM5713=m
+--- Remaining =m symbols ---
+CONFIG_ARM_EXYNOS_ACPM_DVFS=m
+CONFIG_EXYNOS9610_CPUCLK=m
+CONFIG_EXYNOS9610_INPUT_BOOST=m
+CONFIG_EXYNOS9610_UFC=m
+CONFIG_TCP_CONG_BIC=m
+CONFIG_TCP_CONG_WESTWOOD=m
+CONFIG_TCP_CONG_HTCP=m
+CONFIG_RT_REGMAP=m
+CONFIG_SCSC_WLAN=m
+CONFIG_TOUCHSCREEN_MELFAS_MSS100=m
+CONFIG_HW_RANDOM=m
+CONFIG_HW_RANDOM_EXYNOS=m
+CONFIG_HW_RANDOM_ARM_SMCCC_TRNG=m
+CONFIG_I2C_EXYNOS5=m
+CONFIG_I2C_S3C2410=m
+CONFIG_SPI_S3C64XX=m
+CONFIG_POWER_RESET_EXYNOS9610=m
+CONFIG_MUIC_SM5713=m
+CONFIG_USBPD_SM5713=m
+CONFIG_CHARGER_SM5713=m
+CONFIG_BATTERY_SM5713=m
+CONFIG_EXYNOS9610_TMU=m
+CONFIG_WATCHDOG_CORE=m
+CONFIG_S3C2410_WATCHDOG=m
+CONFIG_V4L2_MEM2MEM_DEV=m
+CONFIG_RADIO_S5E9610=m
+CONFIG_RADIO_S610=m
+CONFIG_VIDEO_EXYNOS_MFC=m
+CONFIG_VIDEO_EXYNOS_CAMERA_POSTPROCESS=m
+CONFIG_VIDEO_EXYNOS_FIMC_IS2=m
+CONFIG_VIDEO_EXYNOS_SCALER=m
+CONFIG_VIDEO_EXYNOS_SMFC=m
+CONFIG_VIDEOBUF2_CORE=m
+CONFIG_VIDEOBUF2_V4L2=m
+CONFIG_VIDEOBUF2_MEMOPS=m
+CONFIG_VIDEOBUF2_DMA_SG=m
+CONFIG_SND_SOC_SAMSUNG_VOGUE_RT5665=m
+CONFIG_SND_SOC_RL6231=m
+CONFIG_SND_RICHTEK_SPM=m
+CONFIG_SND_SOC_RT5510=m
+CONFIG_SND_SOC_RT5665=m
+CONFIG_MMC_DW_EXYNOS=m
+CONFIG_LEDS_SM5713=m
+CONFIG_RTC_DRV_S2MPU09=m
+CONFIG_RTC_DRV_S3C=m
+CONFIG_EXYNOS_CLKOUT=m
+CONFIG_EXYNOS_CHIPID=m
+CONFIG_EXYNOS_USI=m
+CONFIG_EXYNOS9610_CPUHP=m
+CONFIG_ARM_EXYNOS9610_DEVFREQ=m
+CONFIG_EXYNOS_ADC=m
+CONFIG_SEC_VIBRATOR=m
+CONFIG_DC_VIBRATOR=m
+CONFIG_SENSORS_SSP=m
+CONFIG_SENSORS_A96T3X6=m
+--- Key DRM / Panel / FBDev Symbols ---
+CONFIG_DRM=y
+CONFIG_DRM_MIPI_DSI=y
+CONFIG_DRM_PANEL=y
+CONFIG_DRM_FBDEV_EMULATION=y
+CONFIG_DRM_EXYNOS_DECON=<absent>
+CONFIG_DRM_EXYNOS_DSI=<absent>
+# CONFIG_DRM_EXYNOS_FIMD is not set
+CONFIG_DRM_EXYNOS_DP=<absent>
+CONFIG_DRM_EXYNOS_DPI=<absent>
+# CONFIG_DRM_EXYNOS_G2D is not set
+# CONFIG_DRM_SAMSUNG_DSIM is not set
+--- Kconfig check: EXYNOS9610_G3D_CLK ---
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig:106:config EXYNOS9610_G3D_CLK
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-107-	tristate "Exynos 9610/9611 G3D PLL and voltage scaling"
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-108-	depends on ARCH_EXYNOS || COMPILE_TEST
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-109-	depends on EXYNOS_ACPM_PROTOCOL
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-110-	help
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-111-	  Clock and BUCK5 voltage scaling driver for the Exynos 9610/9611
+/home/runner/k612/kernel-6.12/drivers/clk/samsung/Kconfig-112-	  CMU_G3D PLL (PLL_1052X).
+--- Source: clk-exynos9610-g3d.c (probe + tail) ---
+   315		}
+   316	
+   317	out:
+   318		mutex_unlock(&g3d->lock);
+   319		return ret;
+   320	}
+   321	
+   322	static const struct clk_ops exynos9610_g3d_clk_ops = {
+   323		.recalc_rate = g3d_clk_recalc_rate,
+   324		.determine_rate = g3d_clk_determine_rate,
+   325		.set_rate = g3d_clk_set_rate,
+   326	};
+   327	
+   328	static int exynos9610_g3d_clk_probe(struct platform_device *pdev)
+   329	{
+   330		struct device *dev = &pdev->dev;
+   331		struct exynos9610_g3d_clk *g3d;
+   332		struct clk_init_data init = {};
+   333		struct device_node *pmic_np;
+   334		int ret;
+   335	
+   336		g3d = devm_kzalloc(dev, sizeof(*g3d), GFP_KERNEL);
+   337		if (!g3d)
+   338			return -ENOMEM;
+   339	
+   340		g3d->dev = dev;
+   341		mutex_init(&g3d->lock);
+   342	
+   343		g3d->base = devm_platform_ioremap_resource(pdev, 0);
+   344		if (IS_ERR(g3d->base))
+   345			return PTR_ERR(g3d->base);
+   346	
+   347		pmic_np = of_parse_phandle(dev->of_node, "samsung,pmic", 0);
+   348		if (!pmic_np)
+   349			pmic_np = of_find_compatible_node(NULL, NULL,
+   350							  "samsung,s2mpu09-pmic");
+   351		if (pmic_np) {
+   352			g3d->acpm = devm_acpm_get_by_node(dev, pmic_np->parent);
+   353			of_node_put(pmic_np);
+   354			if (IS_ERR(g3d->acpm)) {
+   355				if (PTR_ERR(g3d->acpm) == -EPROBE_DEFER)
+   356					return -EPROBE_DEFER;
+   357				dev_warn(dev, "ACPM lookup failed (%ld); G3D voltage scaling disabled\n",
+   358					 PTR_ERR(g3d->acpm));
+   359				g3d->acpm = NULL;
+   360			}
+   361		}
+   362	
+   363		f41_g3d_pmu_status = devm_ioremap(dev, F41_PMU_G3D_STATUS_PHYS, 4);
+   364		if (f41_g3d_pd_is_on()) {
+   365			g3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+   366		} else {
+   367			g3d->cur_hz = 260000000UL;
+   368			dev_info(dev, "G3D PD off during probe (pmu_status=0x%x); deferring CMU_G3D read\n",
+   369				 f41_g3d_pmu_status ? readl_relaxed(f41_g3d_pmu_status) : 0xffffffffu);
+   370		}
+   371		g3d->cur_uv = g3d_uv_for_hz(g3d->cur_hz);
+   372		if (g3d->acpm && g3d->acpm->ops.pmic_ops.read_reg) {
+   373			u8 b5_val = 0;
+   374	
+   375			ret = g3d->acpm->ops.pmic_ops.read_reg(g3d->acpm, G3D_PMIC_CHAN,
+   376							       G3D_PMIC_TYPE,
+   377							       G3D_BUCK5_REG, 0,
+   378							       &b5_val);
+   379			if (!ret)
+   380				g3d->cur_uv = G3D_BUCK_MIN_UV + b5_val * G3D_BUCK_STEP_UV;
+   381		}
+   382	
+   383		init.name = "g3d_pll";
+   384		init.ops = &exynos9610_g3d_clk_ops;
+   385		g3d->hw.init = &init;
+   386	
+   387		ret = devm_clk_hw_register(dev, &g3d->hw);
+   388		if (ret)
+   389			return dev_err_probe(dev, ret, "failed to register g3d_pll\n");
+   390	
+   391		ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &g3d->hw);
+   392		if (ret)
+   393			return dev_err_probe(dev, ret,
+   394					     "failed to add g3d clock provider\n");
+   395	
+   396		dev_info(dev, "Exynos 9610 G3D PLL at %lu Hz\n", g3d->cur_hz);
+   397		return 0;
+   398	}
+   399	
+   400	static const struct of_device_id exynos9610_g3d_clk_of_match[] = {
+   401		{ .compatible = "samsung,exynos9610-g3d-clk" },
+   402		{  }
+   403	};
+   404	MODULE_DEVICE_TABLE(of, exynos9610_g3d_clk_of_match);
+   405	
+   406	static struct platform_driver exynos9610_g3d_clk_driver = {
+   407		.probe = exynos9610_g3d_clk_probe,
+   408		.driver = {
+   409			.name = "exynos9610-g3d-clk",
+   410			.of_match_table = exynos9610_g3d_clk_of_match,
+   411		},
+   412	};
+   413	module_platform_driver(exynos9610_g3d_clk_driver);
+   414	
+   415	MODULE_DESCRIPTION("Exynos 9610/9611 G3D PLL and voltage scaling driver");
+   416	MODULE_LICENSE("GPL");
+--- Source: clk-exynos9610-g3d.c (pm_runtime/pd/clk refs) ---
+14:#define G3D_PLL_CON0		0x0120
+212:	val = readl(g3d->base + G3D_PLL_CON0);
+214:	writel(val, g3d->base + G3D_PLL_CON0);
+215:	ret = readl_poll_timeout_atomic(g3d->base + G3D_PLL_CON0, val,
+223:	writel(val, g3d->base + G3D_PLL_CON0);
+232:	writel(con0, g3d->base + G3D_PLL_CON0);
+233:	ret = readl_poll_timeout_atomic(g3d->base + G3D_PLL_CON0, val,
+260:	return g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+365:		g3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+400:static const struct of_device_id exynos9610_g3d_clk_of_match[] = {
+--- Source: exynos9610-g3d-pd.c ---
+     1	// SPDX-License-Identifier: GPL-2.0
+     2	
+     3	#include <linux/arm-smccc.h>
+     4	#include <linux/debugfs.h>
+     5	#include <linux/delay.h>
+     6	#include <linux/io.h>
+     7	#include <linux/module.h>
+     8	#include <linux/moduleparam.h>
+     9	#include <linux/mutex.h>
+    10	#include <linux/of.h>
+    11	#include <linux/platform_device.h>
+    12	#include <linux/pm_domain.h>
+    13	#include <linux/seq_file.h>
+    14	#include <linux/slab.h>
+    15	#include <linux/uaccess.h>
+    16	
+    17	#define PMU_G3D_CONFIGURATION	0x4060
+    18	#define PMU_G3D_STATUS		0x4064
+    19	#define PMU_CLKSTOP_OPEN	0x13cc
+    20	#define PMU_FORCE_AUTOCLKGATE	0x144c
+    21	#define PMU_CLKSTOP		0x148c
+    22	#define PMU_DISABLE_PLL		0x14cc
+    23	#define PMU_RESET_LOGIC		0x150c
+    24	#define PMU_MEMORY		0x154c
+    25	#define PMU_RESET_CMU		0x158c
+    26	#define PMU_LPI_RESIDUAL	0x160c
+    27	
+    28	#define CMU_G3D_QCH_G3D		0x301c
+    29	#define CMU_G3D_PLL_CON0	0x0120
+    30	
+    31	#define G3D_ON_MASK		0xfu
+    32	#define G3D_OFF_QCH		0x2u
+    33	#define G3D_ON_QCH		0x6u
+    34	
+    35	#define G3D_POLL_LOOPS		100
+    36	#define G3D_POLL_US		100
+    37	
+    38	static bool allow_power_off = true;
+    39	module_param(allow_power_off, bool, 0644);
+    40	MODULE_PARM_DESC(allow_power_off, "Allow G3D power domain off/on transitions");
+    41	
+    42	enum g3d_block {
+    43		G3D_BLK_CMU,
+    44		G3D_BLK_CMU_PWR,
+    45	};
+    46	
+    47	struct g3d_reg {
+    48		void __iomem *base;
+    49		u32 off;
+    50		enum g3d_block blk;
+    51		u32 val;
+    52	};
+    53	
+    54	#define EXYNOS_SMC_PREPARE_PD_ONOFF	0x82000410
+    55	#define EXYNOS_PD_GET_IN_PD_DOWN	0
+    56	#define EXYNOS_PD_WAKEUP_PD_DOWN	1
+    57	#define G3D_TZPC_ADDR			0x11410204
+    58	
+    59	static long g3d_tz_smc(u32 op)
+    60	{
+    61		struct arm_smccc_res res;
+    62	
+    63		arm_smccc_smc(EXYNOS_SMC_PREPARE_PD_ONOFF, op, G3D_TZPC_ADDR, 0,
+    64			      0, 0, 0, 0, &res);
+    65	
+    66		return (long)res.a0;
+    67	}
+    68	
+    69	static void __iomem *pmu;
+    70	static void __iomem *cmu_g3d;
+    71	static void __iomem *cmu_pwr;
+    72	static struct dentry *g3d_debugfs;
+    73	static DEFINE_MUTEX(g3d_lock);
+    74	static bool g3d_is_off;
+    75	
+    76	static struct g3d_reg g3d_saved[] = {
+    77		{ .off = 0x0000 },
+    78		{ .off = 0x0100 },
+    79		{ .off = 0x0124 },
+    80		{ .off = 0x0128 },
+    81		{ .off = 0x0130 },
+    82		{ .off = 0x0120 },
+    83		{ .off = 0x0800 },
+    84		{ .off = 0x0820 },
+    85		{ .off = 0x1004 },
+    86		{ .off = 0x1804 },
+    87		{ .off = 0x3010 },
+    88		{ .off = 0x3014 },
+    89		{ .off = 0x3018 },
+    90		{ .off = 0x301c },
+    91		{ .off = 0x3020 },
+    92		{ .off = 0x3024 },
+    93		{ .off = 0x3028 },
+    94		{ .off = 0x302c },
+    95		{ .off = 0x3030 },
+    96		{ .off = 0x3034 },
+    97		{ .off = 0x0300, .blk = G3D_BLK_CMU_PWR },
+    98		{ .off = 0x0304, .blk = G3D_BLK_CMU_PWR },
+    99		{ .off = 0x0308, .blk = G3D_BLK_CMU_PWR },
+   100		{ .off = 0x0104, .blk = G3D_BLK_CMU_PWR },
+   101	};
+   102	
+   103	static void g3d_update(void __iomem *base, u32 off, u32 mask, u32 val)
+   104	{
+   105		u32 tmp = readl_relaxed(base + off);
+   106	
+   107		tmp = (tmp & ~mask) | (val & mask);
+   108		writel_relaxed(tmp, base + off);
+   109	}
+   110	
+   111	static int g3d_wait_status(u32 want)
+   112	{
+   113		int i;
+   114	
+   115		for (i = 0; i < 20; i++) {
+   116			if ((readl_relaxed(pmu + PMU_G3D_STATUS) & G3D_ON_MASK) == want)
+   117				return 0;
+   118			udelay(5);
+   119		}
+   120	
+   121		for (i = 0; i < G3D_POLL_LOOPS; i++) {
+   122			if ((readl_relaxed(pmu + PMU_G3D_STATUS) & G3D_ON_MASK) == want)
+   123				return 0;
+   124			usleep_range(G3D_POLL_US, G3D_POLL_US + 20);
+   125		}
+   126	
+   127		return -ETIMEDOUT;
+   128	}
+   129	
+   130	static void g3d_save_state(void)
+   131	{
+   132		unsigned int i;
+   133	
+   134		for (i = 0; i < ARRAY_SIZE(g3d_saved); i++) {
+   135			struct g3d_reg *r = &g3d_saved[i];
+   136	
+   137			r->val = readl_relaxed(r->base + r->off);
+   138		}
+   139	}
+   140	
+   141	static void g3d_restore_state(void)
+   142	{
+   143		unsigned int i;
+   144		u32 busd_val = 0;
+   145		bool has_busd = false;
+   146	
+   147		g3d_update(cmu_g3d, 0x1004, BIT(0), BIT(0));
+   148		{
+   149			int j;
+   150	
+   151			for (j = 0; j < 200; j++) {
+   152				if (!(readl_relaxed(cmu_g3d + 0x1004) & BIT(16)))
+   153					break;
+   154				udelay(1);
+   155			}
+   156		}
+   157	
+   158		for (i = 0; i < ARRAY_SIZE(g3d_saved); i++) {
+   159			if (g3d_saved[i].blk == G3D_BLK_CMU && g3d_saved[i].off == 0x1004) {
+   160				busd_val = g3d_saved[i].val;
+   161				has_busd = true;
+   162				continue;
+   163			}
+   164			writel_relaxed(g3d_saved[i].val, g3d_saved[i].base + g3d_saved[i].off);
+   165		}
+   166	
+   167		if (readl_relaxed(cmu_g3d + CMU_G3D_PLL_CON0) & BIT(31)) {
+   168			int j;
+   169	
+   170			for (j = 0; j < 300; j++) {
+   171				if (readl_relaxed(cmu_g3d + CMU_G3D_PLL_CON0) & BIT(29))
+   172					break;
+   173				udelay(1);
+   174			}
+   175			if (j == 300)
+   176				pr_warn("exynos9610-g3d: PLL_G3D lock timeout on restore\n");
+   177		}
+   178	
+   179		if (has_busd) {
+   180			int j;
+   181	
+   182			writel_relaxed(busd_val, cmu_g3d + 0x1004);
+   183			for (j = 0; j < 200; j++) {
+   184				if (!(readl_relaxed(cmu_g3d + 0x1004) & BIT(16)))
+   185					break;
+   186				udelay(1);
+   187			}
+   188		}
+   189	}
+   190	
+   191	static int g3d_power_off(void)
+   192	{
+   193		long smc;
+   194	
+   195		g3d_save_state();
+   196	
+   197		smc = g3d_tz_smc(EXYNOS_PD_GET_IN_PD_DOWN);
+   198		if (smc)
+   199			pr_warn("exynos9610-g3d: TZPC save SMC returned %ld\n", smc);
+   200	
+--- DTS: G3D / Mali / Display / Panel nodes ---
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts:1177:		compatible = "samsung,ea8076";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1178-		reg = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1179-		enable-gpios = <&gpg1 2 GPIO_ACTIVE_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1180-			       <&gpg2 4 GPIO_ACTIVE_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1181-		reset-gpios = <&gpg1 3 GPIO_ACTIVE_LOW>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1182-	};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1183-};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1184-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1185-&decon {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1186-	status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1187-	pinctrl-names = "default";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1188-	pinctrl-0 = <&decon_f_te_on>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1189-	memory-region = <&cma_reserved>, <&boot_fb>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1190-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1191-	display-timings {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1192-		native-mode = <&panel_timing>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1193-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1194-		panel_timing: timing0 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1195-			clock-frequency = <153712000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1196-			hactive = <1080>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-1197-			vactive = <2340>;
+--- Source: clk-exynos9610-g3d.c (set_rate & recalc_rate context) ---
+   190		int ret;
+   191	
+   192		val = readl(g3d->base + G3D_SW_USER);
+   193		val &= ~SW_USER_SEL;
+   194		writel(val, g3d->base + G3D_SW_USER);
+   195		ret = readl_poll_timeout_atomic(g3d->base + G3D_SW_USER, val,
+   196						!(val & SW_USER_BUSY), 1, 1000);
+   197		if (ret) {
+   198			dev_err(g3d->dev, "G3D SW_USER mux busy timeout\n");
+   199			return ret;
+   200		}
+   201	
+   202		val = readl(g3d->base + G3D_MUX_BUSD);
+   203		val |= MUX_BUSD_SEL;
+   204		writel(val, g3d->base + G3D_MUX_BUSD);
+   205		ret = readl_poll_timeout_atomic(g3d->base + G3D_MUX_BUSD, val,
+   206						!(val & MUX_BUSD_BUSY), 1, 1000);
+   207		if (ret) {
+   208			dev_err(g3d->dev, "G3D MUX_BUSD switch to SW_USER timeout\n");
+   209			return ret;
+   210		}
+   211	
+   212		val = readl(g3d->base + G3D_PLL_CON0);
+   213		val &= ~PLL_OUT_SEL;
+   214		writel(val, g3d->base + G3D_PLL_CON0);
+   215		ret = readl_poll_timeout_atomic(g3d->base + G3D_PLL_CON0, val,
+   216						!(val & PLL_MUX_BUSY), 1, 1000);
+   217		if (ret) {
+   218			dev_err(g3d->dev, "PLL_G3D bypass mux busy timeout\n");
+   219			return ret;
+   220		}
+   221	
+   222		val &= ~PLL_ENABLE;
+   223		writel(val, g3d->base + G3D_PLL_CON0);
+   224		usleep_range(20, 40);
+   225	
+   226		writel(p * G3D_LOCK_CYCLES, g3d->base + G3D_PLL_LOCKTIME);
+   227	
+   228		con0 = PLL_ENABLE | PLL_OUT_SEL |
+   229		       FIELD_PREP(PLL_M_MASK, m) |
+   230		       FIELD_PREP(PLL_P_MASK, p) |
+   231		       FIELD_PREP(PLL_S_MASK, s);
+   232		writel(con0, g3d->base + G3D_PLL_CON0);
+   233		ret = readl_poll_timeout_atomic(g3d->base + G3D_PLL_CON0, val,
+   234						val & PLL_STABLE, 1, 300);
+   235		if (ret) {
+   236			dev_err(g3d->dev, "PLL_G3D lock timeout (m=%u p=%u s=%u)\n", m, p, s);
+   237			return ret;
+   238		}
+   239	
+   240		val = readl(g3d->base + G3D_MUX_BUSD);
+   241		val &= ~MUX_BUSD_SEL;
+   242		writel(val, g3d->base + G3D_MUX_BUSD);
+   243		ret = readl_poll_timeout_atomic(g3d->base + G3D_MUX_BUSD, val,
+   244						!(val & MUX_BUSD_BUSY), 1, 1000);
+   245		if (ret) {
+   246			dev_err(g3d->dev, "G3D MUX_BUSD switch to PLL timeout\n");
+   247			return ret;
+   248		}
+   249	
+   250		return 0;
+   251	}
+   252	
+   253	static unsigned long g3d_clk_recalc_rate(struct clk_hw *hw,
+   254						 unsigned long parent_rate)
+   255	{
+   256		struct exynos9610_g3d_clk *g3d = to_g3d_clk(hw);
+   257	
+   258		if (!f41_g3d_pd_is_on())
+   259			return g3d->cur_hz;
+   260		return g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+   261	}
+   262	
+   263	static int g3d_clk_determine_rate(struct clk_hw *hw,
+   264					  struct clk_rate_request *req)
+   265	{
+   266		u32 m, p, s;
+   267		unsigned long actual;
+   268	
+   269		if (!g3d_find_pms(req->rate, &m, &p, &s, &actual))
+   270			return -EINVAL;
+   271	
+   272		req->rate = actual;
+   273		return 0;
+   274	}
+   275	
+--- Diff: clk-exynos9610-g3d.c guard ---
+diff --git a/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c b/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c
+index 2f470efb1..af175f6e5 100644
+--- a/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c
++++ b/kernel-6.12/drivers/clk/samsung/clk-exynos9610-g3d.c
+@@ -70,6 +70,15 @@ struct exynos9610_g3d_clk {
+ 	unsigned int cur_uv;
+ };
+ 
++#define F41_PMU_G3D_STATUS_PHYS	0x11864064UL
++#define F41_G3D_PD_ON_MASK	0xfu
++static void __iomem *f41_g3d_pmu_status;
++static bool f41_g3d_pd_is_on(void)
++{
++	return f41_g3d_pmu_status &&
++	       ((readl_relaxed(f41_g3d_pmu_status) & F41_G3D_PD_ON_MASK) == F41_G3D_PD_ON_MASK);
++}
++
+ static inline struct exynos9610_g3d_clk *to_g3d_clk(struct clk_hw *hw)
+ {
+ 	return container_of(hw, struct exynos9610_g3d_clk, hw);
+@@ -246,6 +255,8 @@ static unsigned long g3d_clk_recalc_rate(struct clk_hw *hw,
+ {
+ 	struct exynos9610_g3d_clk *g3d = to_g3d_clk(hw);
+ 
++	if (!f41_g3d_pd_is_on())
++		return g3d->cur_hz;
+ 	return g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
+ }
+ 
+@@ -349,7 +360,14 @@ static int exynos9610_g3d_clk_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	g3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
++	f41_g3d_pmu_status = devm_ioremap(dev, F41_PMU_G3D_STATUS_PHYS, 4);
++	if (f41_g3d_pd_is_on()) {
++		g3d->cur_hz = g3d_pll_rate(readl(g3d->base + G3D_PLL_CON0));
++	} else {
++		g3d->cur_hz = 260000000UL;
++		dev_info(dev, "G3D PD off during probe (pmu_status=0x%x); deferring CMU_G3D read\n",
++			 f41_g3d_pmu_status ? readl_relaxed(f41_g3d_pmu_status) : 0xffffffffu);
++	}
+ 	g3d->cur_uv = g3d_uv_for_hz(g3d->cur_hz);
+ 	if (g3d->acpm && g3d->acpm->ops.pmic_ops.read_reg) {
+ 		u8 b5_val = 0;
+--- Mali: locate driver & EPROBE_DEFER ---
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwaccess_pm.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_native_mgm.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_backend_csf.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_disjoint_events.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem_linux.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_js_ctx_attr.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_dma_fence.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_debug_job_fault.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_cache_policy.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_trace_gpu_mem.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem_profile_debugfs.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_accumulator.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_vinstr.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_trace_gpu_mem.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_vinstr.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_native_mgm.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_kinstr_prfcnt.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_watchdog_if.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_gpuprops_types.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_fence.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_config.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_dummy_job_wa.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_jd_debugfs.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_backend_csf_if.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_backend.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_virtualizer.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_debug.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_smc.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_dma_fence.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_backend_jm.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_bits.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_hwcnt_watchdog_if_timer.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_gwt.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_gpuprops.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_debugfs.c
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_debugfs.h
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4524-
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4525-#if defined(CONFIG_REGULATOR)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:4526:	/* Since the error code EPROBE_DEFER causes the entire probing
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4527-	 * procedure to be restarted from scratch at a later time,
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4528-	 * all regulators will be released before returning.
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4540-		}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4541-	}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:4542:	if (err == -EPROBE_DEFER) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4543-		while (i > 0)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4544-			regulator_put(kbdev->regulators[--i]);
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4553-	 * opposite shall not happen.
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4554-	 *
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:4555:	 * Since the error code EPROBE_DEFER causes the entire probing
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4556-	 * procedure to be restarted from scratch at a later time,
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4557-	 * all clocks and regulators will be released before returning.
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4578-		}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4579-	}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:4580:	if (err == -EPROBE_DEFER) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4581-		while (i > 0) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-4582-			clk_disable_unprepare(kbdev->clocks[--i]);
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5465-	int err = kbase_devfreq_init(kbdev);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5466-
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:5467:	if (err == -EPROBE_DEFER)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5468-		return err;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5469-	if (err)
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5492-
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5493-	if (err) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:5494:		if (err == -EPROBE_DEFER)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5495-			dev_info(kbdev->dev,
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c:5496:				"Device initialization Deferred\n");
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5497-		else
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_core_linux.c-5498-			dev_err(kbdev->dev, "Device initialization failed\n");
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-241-			ops->name, err);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-242-		kfree(model);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c:243:		return err == -EPROBE_DEFER ? ERR_PTR(err) : NULL;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-244-	}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-245-
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-247-	if (err) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-248-		kbase_ipa_term_model(model);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c:249:		return err == -EPROBE_DEFER ? ERR_PTR(err) : NULL;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-250-	}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-251-
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-317-			err = PTR_ERR(kbdev->ipa.configured_model);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-318-			kbdev->ipa.configured_model = NULL;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c:319:			if (err == -EPROBE_DEFER)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-320-				goto end;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa.c-321-			err = 0;
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.c-325-				"Error %d getting thermal zone \'%s\', not yet ready?\n",
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.c-326-				PTR_ERR_OR_ZERO(tz), tz_name);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.c:327:			return -EPROBE_DEFER;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.c-328-		}
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/ipa/mali_kbase_ipa_simple.c-329-
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem.c-1470-				dev_info(kbdev->dev,
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem.c-1471-					"Memory group manager is not ready\n");
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem.c:1472:				err = -EPROBE_DEFER;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem.c-1473-			} else if (!try_module_get(kbdev->mgm_dev->owner)) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/mali_kbase_mem.c-1474-				dev_err(kbdev->dev,
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/backend/mali_kbase_device_jm.c-312-			err = dev_init[i].init(kbdev);
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/backend/mali_kbase_device_jm.c-313-			if (err) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/backend/mali_kbase_device_jm.c:314:				if (err != -EPROBE_DEFER)
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/backend/mali_kbase_device_jm.c-315-					dev_err(kbdev->dev, "%s error = %d\n",
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/backend/mali_kbase_device_jm.c-316-						dev_init[i].err_mes, err);
+--
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/mali_kbase_device.c-137-			if (!pcm_dev) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/mali_kbase_device.c-138-				dev_info(kbdev->dev, "Priority control manager is not ready");
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/mali_kbase_device.c:139:				err = -EPROBE_DEFER;
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/mali_kbase_device.c-140-			} else if (!try_module_get(pcm_dev->owner)) {
+/home/runner/k612/kernel-6.12/drivers/gpu/arm/bv_r38p1/device/mali_kbase_device.c-141-				dev_err(kbdev->dev, "Failed to get priority control manager module");
+--
+--- DTS: G3D / Mali / clock-controller ---
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi:358:	mali-supply = <&buck6_reg>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-359-	status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-360-};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-361-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-362-&hdmi {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-363-	hpd-gpios = <&gpa3 0 GPIO_ACTIVE_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-364-	status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-365-	vdd-supply = <&ldo6_reg>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-366-	vdd_osc-supply = <&ldo7_reg>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-367-	vdd_pll-supply = <&ldo6_reg>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-368-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-369-	ports {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433-tm2-common.dtsi-370-		#address-cells = <1>;
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi:563:			compatible = "samsung,exynos7-mali",
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi:564:				     "samsung,exynos5433-mali", "arm,mali-t760";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-565-			reg = <0x14ac0000 0x5000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-566-			interrupts = <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-567-				     <GIC_SPI 242 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-568-				     <GIC_SPI 240 IRQ_TYPE_LEVEL_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-569-			interrupt-names = "job", "mmu", "gpu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-570-			status = "disabled";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-571-			/* TODO: operating points for DVFS, cooling device */
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-572-		};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-573-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-574-		mmc_0: mmc@15740000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-575-			compatible = "samsung,exynos7-dw-mshc-smu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7.dtsi-576-			interrupts = <GIC_SPI 201 IRQ_TYPE_LEVEL_HIGH>;
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi:1187:			compatible = "samsung,exynos5433-mali", "arm,mali-t760";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1188-			reg = <0x14ac0000 0x5000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1189-			interrupts = <GIC_SPI 282 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1190-				     <GIC_SPI 283 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1191-				     <GIC_SPI 281 IRQ_TYPE_LEVEL_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1192-			interrupt-names = "job", "mmu", "gpu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1193-			clocks = <&cmu_g3d CLK_ACLK_G3D>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1194-			clock-names = "core";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1195-			power-domains = <&pd_g3d>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1196-			operating-points-v2 = <&gpu_opp_table>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1197-			status = "disabled";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1198-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1199-			gpu_opp_table: opp-table {
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi:1903:			reg = <0x11400000 0x100>, <0x11500000 0x08>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1904-			clocks = <&cmu_aud CLK_PCLK_SFR0_CTRL>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1905-			clock-names = "sfr0_ctrl";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1906-			power-domains = <&pd_aud>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1907-			#address-cells = <1>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1908-			#size-cells = <1>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1909-			ranges;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1910-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1911-			adma: dma-controller@11420000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1912-				compatible = "arm,pl330", "arm,primecell";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1913-				reg = <0x11420000 0x1000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1914-				interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos5433.dtsi-1915-				clocks = <&cmu_aud CLK_ACLK_DMAC>;
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts:63:	mali-supply = <&buck6_reg>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-64-};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-65-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-66-&serial_2 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-67-	status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-68-};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-69-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-70-&rtc {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-71-	status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-72-	clocks = <&clock_ccore PCLK_RTC>, <&s2mps15_osc S2MPS11_CLK_AP>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-73-	clock-names = "rtc", "rtc_src";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-74-};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos7-espresso.dts-75-
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:1490:		compatible = "samsung,exynos9610-g3d-pd";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1491-		reg = <0x0 0x11860000 0x8000>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:1492:		      <0x0 0x11430000 0x4000>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1493-		      <0x0 0x11410000 0x1000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1494-		reg-names = "pmu", "cmu-g3d", "cmu-pwr";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1495-		#power-domain-cells = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1496-	};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1497-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1498-	sysmmu_dpu: iommu@14820000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1499-		compatible = "samsung,exynos-sysmmu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1500-		reg = <0x0 0x14820000 0x9000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1501-		interrupts = <GIC_SPI 218 IRQ_TYPE_LEVEL_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1502-		clocks = <&cmu_dispaud CLK_GOUT_DISPAUD_SMMU_DPU_CLK>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1503-		clock-names = "sysmmu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-1504-		#iommu-cells = <0>;
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2149:	gpu_clk: clock-controller@11430000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2150:		compatible = "samsung,exynos9610-g3d-clk";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2151:		reg = <0x0 0x11430000 0x4000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2152-		#clock-cells = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2153-	};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2154-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2155-	gpu_opp_table: opp-table-gpu {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2156-		compatible = "operating-points-v2";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2157-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2158-		opp-156000000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2159-			opp-hz = /bits/ 64 <156000000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2160-		};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2161-		opp-260000000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2162-			opp-hz = /bits/ 64 <260000000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2163-		};
+--
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2193:	gpu: gpu@11500000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2194:		compatible = "arm,mali-bifrost";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2195:		reg = <0x0 0x11500000 0x5000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2196-		interrupts = <GIC_SPI 65 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2197-			     <GIC_SPI 66 IRQ_TYPE_LEVEL_HIGH>,
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2198-			     <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2199-		interrupt-names = "gpu", "job", "mmu";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2200-		clocks = <&gpu_clk>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2201-		operating-points-v2 = <&gpu_opp_table>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2202-		dynamic-power-coefficient = <625>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2203:		ipa-model = "mali-simple-power-model";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2204-		#cooling-cells = <2>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2205-		status = "okay";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2206-		power-domains = <&pd_g3d>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2207-
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi-2208-		power_model {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611.dtsi:2209:			compatible = "arm,mali-simple-power-model";
+--- DRM Exynos: ea8076 / panel / fbdev refs ---
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_dp.c:220:		dp->plat_data.panel = of_drm_find_panel(np);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos9610_drm_dsim.c:406:			panel = of_drm_find_panel(child);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.h:15:void exynos_drm_fbdev_setup(struct drm_device *dev);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.h:17:static inline void exynos_drm_fbdev_setup(struct drm_device *dev)
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_dpi.c:234:		ctx->panel = of_drm_find_panel(ctx->panel_node);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fb.c:23:#include "exynos_drm_fbdev.h"
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_drv.c:28:#include "exynos_drm_fbdev.h"
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_drv.c:297:	exynos_drm_fbdev_setup(drm);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/Makefile:9:exynosdrm-$(CONFIG_DRM_FBDEV_EMULATION) += exynos_drm_fbdev.o
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:2:/* exynos_drm_fbdev.c
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:23:#include "exynos_drm_fbdev.h"
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:59:static int exynos_drm_fbdev_update(struct drm_fb_helper *helper,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:90:static int exynos_drm_fbdev_create(struct drm_fb_helper *helper,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:124:	ret = exynos_drm_fbdev_update(helper, sizes, exynos_gem);
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:139:	.fb_probe =	exynos_drm_fbdev_create,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:146:static void exynos_drm_fbdev_client_unregister(struct drm_client_dev *client)
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:159:static int exynos_drm_fbdev_client_restore(struct drm_client_dev *client)
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:166:static int exynos_drm_fbdev_client_hotplug(struct drm_client_dev *client)
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:195:static const struct drm_client_funcs exynos_drm_fbdev_client_funcs = {
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:197:	.unregister	= exynos_drm_fbdev_client_unregister,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:198:	.restore	= exynos_drm_fbdev_client_restore,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:199:	.hotplug	= exynos_drm_fbdev_client_hotplug,
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:202:void exynos_drm_fbdev_setup(struct drm_device *dev)
+/home/runner/k612/kernel-6.12/drivers/gpu/drm/exynos/exynos_drm_fbdev.c:215:	ret = drm_client_init(dev, &fb_helper->client, "fbdev", &exynos_drm_fbdev_client_funcs);
+--- DTS: ramoops reserved-memory ---
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts:114:		ramoops@f9d10000 {
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts:115:			compatible = "ramoops";
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-116-			reg = <0x0 0xf9d10000 0x200000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-117-			no-map;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-118-			mem-type = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-119-			record-size = <0x80000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-120-			console-size = <0x100000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-121-			ftrace-size = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-122-			pmsg-size = <0x80000>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-123-			max-reason = <0>;
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-124-		};
+/home/runner/k612/kernel-6.12/arch/arm64/boot/dts/exynos/exynos9611-m31.dts-125-
+--- Artifact Sizes & Image Header ---
+-rwxr-xr-x 1 runner runner  35M Jan  1 20:23 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/Image
+-rw-r--r-- 1 runner runner  204 Jan  1 20:23 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/dtbo-f41.img
+-rw-r--r-- 1 runner runner 113K Jan  1 20:23 /home/runner/work/twrp_device_samsung_universal9611/twrp_device_samsung_universal9611/output-612/exynos9611-f41.dtb.img
+Image magic=b'ARMd' text_offset=0x0 image_size=0x2800000 (40.00 MiB) flags=0xa
+DTB   magic=d7b7ab1e total=115098 entries=1 c0=0x00000000 c1=0x000000ff

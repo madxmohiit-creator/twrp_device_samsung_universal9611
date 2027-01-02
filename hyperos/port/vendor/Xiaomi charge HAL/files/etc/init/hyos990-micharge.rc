@@ -1,0 +1,11 @@
+# HyOS990: vendor.xiaomi.hardware.micharge.IMiCharge/default (see port/vendor/Xiaomi charge HAL).
+service vendor.hyos-micharge /vendor/bin/hw/vendor.xiaomi.hardware.micharge-service.hyos990
+    interface aidl vendor.xiaomi.hardware.micharge.IMiCharge/default
+    class hal
+    user system
+    group system
+
+# The M21s/F41 LineageOS vendor leaves batt_full_capacity root:root 0664, so this service (user system) could not set
+# the battery protection limit (01/01/2027); the S20+ vendor already hands it to system.
+on boot
+    chown system system /sys/class/power_supply/battery/batt_full_capacity

@@ -1,0 +1,1 @@
+vendor/bin/hw/android.hardware.biometrics.face-service.hyos 0 2000 755 capabilities=0x0

@@ -945,6 +945,14 @@ If TWRP auto-mapped `/dev/block/dm-5` over `/dev/block/sda32` on boot and you ta
 
 Keep a known-good `ENABLE_CRYPTO=false` `twrp_f41.tar.md5` saved so you can always flash back via Odin without losing access to recovery.
 
+### 4. Stock OEM Android 12 / One UI 4.1 bootloops after booting TWRP (`Invalid inode referenced: 7`)
+
+This TWRP image targets **Android 17 (LineageOS / Everline)** and uses the `4.14.357-Everline-AOSP` kernel. When TWRP creates directories on `/data` (such as `/data/media` or `/data/recovery`), `4.14.357` writes `3452`-byte inline directories (`i_extra_isize = 36`, including F2FS compression fields). Stock OEM Android 12 runs kernel `4.14.113-25741605`, which only allows `i_extra_isize = 24` (`3464`-byte inline directories) and panics in `f2fs_lookup()` with `F2FS-fs: Invalid inode referenced: 7 at parent inode : 3` on boot.
+
+- **Android 17 defaults are intentionally unchanged** so the working Android 17 build is not risked.
+- **Note for stock One UI 4.1 testing:** If `/data/media` or `/data/recovery` is **empty** (or only contains an empty `TWRP/` folder) and was created by TWRP (`3452` bytes), removing those empty folders and immediately rebooting to System (`rm -rf /data/media /data/recovery && sync && reboot`) lets OEM Android 12 recreate them with `3464` bytes and boot normally.
+- **Data-loss warning:** **Never** run `rm -rf /data/media` if you have personal files, photos, or backups inside `/data/media` — check with `ls -laR /data/media /data/recovery` first. For full stock One UI 4.1 support, use a separate recovery built with a `4.14.113`-compatible kernel and `fileencryption=ice` fstab.
+
 ---
 
 ## Known Harmless Messages
@@ -952,7 +960,7 @@ Keep a known-good `ENABLE_CRYPTO=false` `twrp_f41.tar.md5` saved so you can alwa
 These messages can appear in the TWRP log/UI and do not affect normal operation or decryption:
 
 - `Failed to mount '/efs' (Device or resource busy)` — `/dev/block/by-name/efs` is already mounted at `/mnt/vendor/efs` by `init.recovery.crypto.rc`.
-- `E:[MTP] could not open MTP driver, errno: 2` — MTP kernel gadget node is unavailable in this recovery build.
+- ~~`E:[MTP] could not open MTP driver, errno: 2`~~ — *Resolved* by `init.recovery.usb.rc` (ConfigFS `ffs.mtp`).
 - Display offsets `TW_Y_OFFSET := 100` and `TW_H_OFFSET := -100` — minor visual padding adjustments for the camera cutout area.
 - `tzts_daemon` runs as `user root` — confirmed not to affect Gatekeeper EFS file ownership or SELinux labels in verified testing.
 - *Verified on hardware:* `ro.twrp.version=3.7.1_12-gamindeee`, **Mount → Enable MTP** works in Windows File Explorer, `/system/bin/dmctl` works and lists all 6 `dm-*` devices, zero `/efs` busy errors, zero `E:Unable to locate parent partition` errors, single `/mnt/vendor/efs` and `/mnt/vendor/cpefs` entries, `E:[MTP] could not open MTP driver, errno: 2` is gone, `/dev/usb-ffs/mtp/ep0` and `ffs.mtp` are created with Samsung `idVendor=0x04e8`, and TEEGRIS crypto + Gatekeeper EFS labels (`system:system`, `u:object_r:tee_efs_file:s0`) show zero regressions.

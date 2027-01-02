@@ -1,0 +1,96 @@
+﻿=== LS_DATA ===
+ 3 drwxrwx--x 12 system system 4096__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 23:36 /data
+12 drwx------  3 root   root   3464 2027-01-01 23:36 /data/unencrypted
+21 -rw-------  1 root   root     16 2027-01-01 23:38 /data/unencrypted/ref
+=== MOUNT ===
+/dev/block/sda32 on /data type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,resuid=0,resgid=5678,usrquota,grpquota,alloc_mode=default,fsync_mode=nobarrier)
+=== FSCK_READONLY ===
+	Info: No support kernel version!
+Info: Segments per section = 1
+Info: Sections per zone = 1
+Info: sector size = 4096
+Info: total sectors = 29322240 (114540 MB)
+Info: MKFS version
+  "4.14.357-Everline-AOSP"
+Info: FSCK version
+  from "4.14.113-25741605"
+    to "4.14.357-Everline-AOSP"
+Info: version timestamp cur: 1798868910, prev: 1798868199
+[update_superblock: 706] Info: Done to update superblock
+Info: superblock features = 499 :  encrypt verity extra_attr project_quota quota_ino
+Info: superblock encrypt level = 0, salt = 00000000000000000000000000000000
+Info: total FS sectors = 29322236 (114539 MB)
+Info: CKPT version = 22d998bd
+Info: checkpoint state = 45 :  crc compacted_summary unmount
+
+[FSCK] Max image size: 28992 MB, Free space: 112707 MB
+[FSCK] Unreachable nat entries                        [Ok..] [0x0]
+[FSCK] SIT valid block bitmap checking                [Ok..]
+[FSCK] Hard link checking for regular file            [Ok..] [0x0]
+[FSCK] valid_block_count matching with CP             [Ok..] [0x40]
+[FSCK] valid_node_count matching with CP (de lookup)  [Ok..] [0x21]
+[FSCK] valid_node_count matching with CP (nat lookup) [Ok..] [0x21]
+[FSCK] valid_inode_count matched with CP              [Ok..] [0x20]
+[FSCK] free segment_count matched with CP             [Ok..] [0xdec4]
+[FSCK] next block offset is free                      [Ok..]
+[FSCK] fixing SIT types
+[FSCK] other corrupted bugs                           [Ok..]
+
+Done: 1.088490 secs
+=== DUMP_INODES ===
+/system/bin/sh: <stdin>[9]: dump.f2fs: inaccessible or not found
+/system/bin/sh: <stdin>[10]: dump.f2fs: inaccessible or not found
+=== CONSOLE_440_490 ===
+[    5.943387]  [1:           init: 3064] audit: 
+[    5.943484]  [1:           init: 3064] init: Unable to set property 'ro.crypto.fuse_sdcard' from uid:0 gid:0 pid:3065: SELinux permission check failed
+[    5.943844]  [6:           init: 3064] audit: avc:  denied  { set } for property=ro.crypto.fuse_sdcard pid=3065 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:vold_prop:s0 tclass=property_service permissive=0
+[    5.943860]  [6:           init: 3064] audit: 
+[    5.943911]  [6:           init: 3064] init: Unable to set property 'ro.crypto.fuse_sdcard' from uid:0 gid:0 pid:3065: SELinux permission check failed
+[    5.956185]  [4:           init: 3065] watchdog: watchdog1: watchdog did not stop!
+[    8.559350]  [5:           init:    1] F2FS-fs (sda32): Unrecognized mount option "inlinecrypt" or missing value
+[    8.820561]  [4:           init:    1] watchdog: watchdog1: watchdog did not stop!
+[    8.820930]  [4:           init:    1] init: queue_fs_event, code is <5>
+[    8.820981]  [4:           init:    1] <keyctl> add_key succeeded(0). type: keyring, desc: fscrypt
+[    8.854448]  [4:           init:    1] init: unencrypted_dir:/data/unencrypted / ret:0 / errorno:17
+[    8.869700]  [4:  Binder:4379_2: 4379] KeyStorage: retrieveKey : /data/unencrypted/key
+[    8.878787]  [5:  Binder:4199_2: 4199] KeyStorage: getRotStr rot value : 02000200000000000000000000000000
+[    8.881269]  [6:  Binder:4199_2: 4199] KeyStorage: retrieveKey success : /data/unencrypted/key
+[    8.881491]  [6:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: ext4:0336c26d3d2f8697
+[    8.881520]  [6:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: f2fs:0336c26d3d2f8697
+[    8.881543]  [6:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: fscrypt:0336c26d3d2f8697
+[    8.883661]  [4:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: ext4:928baa79dc79ec76
+[    8.883691]  [4:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: f2fs:928baa79dc79ec76
+[    8.883713]  [4:  Binder:4199_2: 4199] <keyctl> add_key succeeded(0). type: logon, desc: fscrypt:928baa79dc79ec76
+[   10.309984]  [0:          apexd: 4415] dm-verity-debug : dev_name = 7:104
+[   10.310313]  [7:          apexd: 4416] dm-verity-debug : dev_name = 7:112
+[   10.311186]  [4:          apexd: 4417] dm-verity-debug : dev_name = 7:120
+[   10.314070]  [5:          apexd: 4414] dm-verity-debug : dev_name = 7:128
+[   10.353266]  [6:          apexd: 4415] dm-verity-debug : dev_name = 7:136
+[   10.354471]  [5:          apexd: 4416] dm-verity-debug : dev_name = 7:144
+[   10.358648]  [5:          apexd: 4417] dm-verity-debug : dev_name = 7:152
+[   10.361022]  [5:          apexd: 4414] dm-verity-debug : dev_name = 7:160
+[   10.380115]  [5:          apexd: 4415] dm-verity-debug : dev_name = 7:168
+[   10.402298]  [5:          apexd: 4416] dm-verity-debug : dev_name = 7:176
+[   10.406972]  [5:          apexd: 4417] dm-verity-debug : dev_name = 7:184
+[   10.408405]  [5:          apexd: 4414] dm-verity-debug : dev_name = 7:192
+[   10.427173]  [6:          apexd: 4415] dm-verity-debug : dev_name = 7:200
+[   10.449171]  [0:        kauditd: 1203] audit: kauditd hold queue overflow
+[   10.449790]  [6:          apexd: 4416] dm-verity-debug : dev_name = 7:208
+[   10.455091]  [6:        kauditd: 1203] audit: kauditd hold queue overflow
+[   10.455712]  [6:          apexd: 4417] dm-verity-debug : dev_name = 7:216
+[   10.456026]  [5:        kauditd: 1203] audit: kauditd hold queue overflow
+[   10.456534]  [5:          apexd: 4414] dm-verity-debug : dev_name = 7:224
+[   10.474002]  [0:        kauditd: 1203] audit: kauditd hold queue overflow
+[   10.474578]  [6:          apexd: 4415] dm-verity-debug : dev_name = 7:232
+[   10.536995]  [5:          apexd: 4413] apexd: Can't open /system_ext/apex for reading : No such file or directory
+[   10.537029]  [5:          apexd: 4413] apexd: Can't open /product/apex for reading : No such file or directory
+[   10.537055]  [5:          apexd: 4413] apexd: Can't open /vendor/apex for reading : No such file or directory
+[   10.600859]  [4:           init:    1] F2FS-fs: Invalid inode referenced: 7at parent inode : 3
+[   10.600869]  [4:           init:    1] As F2FS-fs error, printing data in hex
+[   10.600875]  [4:           init:    1]  [partition info] s_id : sda32, start sector# : 15298560
+[   10.600881]  [4:           init:    1]  dump block# : 0, start offset(byte) : 0
+[   10.600887]  [4:           init:    1]  length(byte) : 4096, data_to_dump 0x0000000017315df0
+[   10.600892]  [4:           init:    1]  mountpoint : data
+[   10.600897]  [4:           init:    1] -------------------------------------------------

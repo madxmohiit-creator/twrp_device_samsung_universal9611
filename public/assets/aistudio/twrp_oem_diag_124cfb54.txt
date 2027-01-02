@@ -1,0 +1,274 @@
+﻿=== DEVICE ===
+SM-F415F
+3.7.1_12-gamindeee
+twrp_f41-eng 12 SP2A.220405.004 eng.runner.20261226.203704 test-keys
+F415FXXS3CXD1
+256
+aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a
+disabled
+orange
+0
+=== PSTORE_LS ===
+total 0
+drwxr-x---  2 root root      0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 23:38 .
+drwxr-xr-x 14 root root      0 2027-01-01 23:37 ..
+-r--r--r--  1 root root 255697 2027-01-01 23:38 console-ramoops-0
+-r--r--r--  1 root root   3446 2027-01-01 23:38 pmsg-ramoops-0
+=== DMESG_RAMOOPS ===
+cat: /sys/fs/pstore/dmesg-ramoops-0: No such file or directory
+=== CONSOLE_RAMOOPS ===
+[   10.974971]  [4:           init:    1]        MIF: no infomation
+[   10.974975]  [4:           init:    1]        ISP: no infomation
+[   10.974980]  [4:           init:    1]       DISP: no infomation
+[   10.974986]  [4:           init:    1]     INTCAM: [   5]          1.261289 sec,     old_freq:    690Mhz,  target_freq:    650Mhz,  en:   3 
+[   10.974993]  [4:           init:    1]        AUD: [  25]          4.724847 sec,     old_freq:    590Mhz,  target_freq:    394Mhz,  en:   3 
+[   10.974998]  [4:           init:    1]        IVA: no infomation
+[   10.975002]  [4:           init:    1]      SCORE: no infomation
+[   10.975007]  [4:           init:    1]      FSYS0: no infomation
+[   10.975011]  [4:           init:    1] 
+[   10.975011]  [4:           init:    1] <Call trace>
+[   10.975019]  [4:           init:    1] CPU ID: 0 -----------------------------------------------
+[   10.975025]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975025]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975025]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975025]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975025]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975025]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975025]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975025]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975025]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975025]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975025]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975059]  [4:           init:    1] CPU ID: 1 -----------------------------------------------
+[   10.975066]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975066]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975066]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975066]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975066]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975066]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975066]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975066]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975066]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975066]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975066]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975101]  [4:           init:    1] CPU ID: 2 -----------------------------------------------
+[   10.975108]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975108]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975108]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975108]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975108]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975108]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975108]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975108]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975108]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975108]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975108]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975142]  [4:           init:    1] CPU ID: 3 -----------------------------------------------
+[   10.975148]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975148]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975148]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975148]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975148]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975148]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975148]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975148]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975148]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975148]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975148]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975183]  [4:           init:    1] CPU ID: 4 -----------------------------------------------
+[   10.975190]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975190]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975190]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975190]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975190]  [4:           init:    1] [<000000005768c3cf>] __warn+0xbc/0x128
+[   10.975190]  [4:           init:    1] [<00000000e863274e>] report_bug+0xac/0xd8
+[   10.975190]  [4:           init:    1] [<000000001ca3b97d>] bug_handler+0x30/0x88
+[   10.975190]  [4:           init:    1] [<00000000d13644cd>] brk_handler+0x64/0xa4
+[   10.975190]  [4:           init:    1] [<0000000011735547>] do_debug_exception+0xd4/0x170
+[   10.975190]  [4:           init:    1] [<00000000f198c923>] el1_dbg+0x18/0xa4
+[   10.975190]  [4:           init:    1] [<000000000362dca8>] gpio_to_desc+0xa4/0xb4
+[   10.975226]  [4:           init:    1] CPU ID: 5 -----------------------------------------------
+[   10.975232]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975232]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975232]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975232]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975232]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975232]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975232]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975232]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975232]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975232]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975232]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975267]  [4:           init:    1] CPU ID: 6 -----------------------------------------------
+[   10.975273]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975273]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975273]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975273]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975273]  [4:           init:    1] [<000000005768c3cf>] __warn+0xbc/0x128
+[   10.975273]  [4:           init:    1] [<00000000e863274e>] report_bug+0xac/0xd8
+[   10.975273]  [4:           init:    1] [<000000001ca3b97d>] bug_handler+0x30/0x88
+[   10.975273]  [4:           init:    1] [<00000000d13644cd>] brk_handler+0x64/0xa4
+[   10.975273]  [4:           init:    1] [<0000000011735547>] do_debug_exception+0xd4/0x170
+[   10.975273]  [4:           init:    1] [<00000000f198c923>] el1_dbg+0x18/0xa4
+[   10.975273]  [4:           init:    1] [<00000000c7005b3b>] get_fs_type+0xcc/0xd4
+[   10.975273]  [4:           init:    1] [<00000000f32636b4>] do_mount+0x414/0xa5c
+[   10.975309]  [4:           init:    1] CPU ID: 7 -----------------------------------------------
+[   10.975316]  [4:           init:    1] [<000000002a846272>] dump_backtrace+0x0/0x248
+[   10.975316]  [4:           init:    1] [<000000000fc0df96>] show_stack+0x18/0x20
+[   10.975316]  [4:           init:    1] [<000000002416d361>] __dump_stack+0x20/0x28
+[   10.975316]  [4:           init:    1] [<00000000183e8a84>] dump_stack+0x68/0x90
+[   10.975316]  [4:           init:    1] [<0000000080d8c458>] ipi_cpu_stop+0x50/0x80
+[   10.975316]  [4:           init:    1] [<000000005e932139>] ipi_cpu_stop+0x0/0x80
+[   10.975316]  [4:           init:    1] [<00000000bf314ee6>] gic_handle_irq+0x5c/0xb8
+[   10.975316]  [4:           init:    1] [<000000005fa81ece>] el1_irq+0xe8/0x18c
+[   10.975316]  [4:           init:    1] [<000000006540dcc9>] cpuidle_enter_state+0x268/0x2f4
+[   10.975316]  [4:           init:    1] [<00000000f778b5f8>] cpuidle_enter+0x18/0x20
+[   10.975316]  [4:           init:    1] [<00000000847002cd>] call_cpuidle+0x18/0x30
+[   10.975352]  [4:           init:    1] 
+[   10.975352]  [4:           init:    1] <irq info>
+[   10.975360]  [4:           init:    1] ------------------------------------------------------------------
+[   10.975365]  [4:           init:    1] 
+[   10.975370]  [4:           init:    1] sum irq : 76042
+[   10.975373]  [4:           init:    1] ------------------------------------------------------------------
+[   10.975384]  [4:           init:    1] irq-7    :     2399 mct_tick0
+[   10.975390]  [4:           init:    1] irq-8    :     2321 mct_tick1
+[   10.975395]  [4:           init:    1] irq-9    :     2265 mct_tick2
+[   10.975400]  [4:           init:    1] irq-10   :     2223 mct_tick3
+[   10.975405]  [4:           init:    1] irq-11   :     2840 mct_tick4
+[   10.975410]  [4:           init:    1] irq-12   :     2316 mct_tick5
+[   10.975415]  [4:           init:    1] irq-13   :     2235 mct_tick6
+[   10.975420]  [4:           init:    1] irq-14   :     2174 mct_tick7
+[   10.975431]  [4:           init:    1] irq-60   :      463 139b0000.pinctrl
+[   10.975442]  [4:           init:    1] irq-123  :      167 11d10000.hsi2c
+[   10.975448]  [4:           init:    1] irq-133  :     1008 13830000.i2c
+[   10.975453]  [4:           init:    1] irq-134  :     8021 13840000.i2c
+[   10.975459]  [4:           init:    1] irq-135  :       84 13860000.i2c
+[   10.975464]  [4:           init:    1] irq-136  :     4153 13870000.i2c
+[   10.975469]  [4:           init:    1] irq-137  :     2033 13890000.i2c
+[   10.975474]  [4:           init:    1] irq-138  :       35 14af1000.abox_gic
+[   10.975479]  [4:           init:    1] irq-139  :       28 10070000.BIG
+[   10.975484]  [4:           init:    1] irq-140  :     7894 ufshcd
+[   10.975489]  [4:           init:    1] irq-144  :       80 11c30000.adc
+[   10.975495]  [4:           init:    1] irq-155  :       13 148e0000.dsim
+[   10.975500]  [4:           init:    1] irq-156  :        1 148b0000.decon_f
+[   10.975506]  [4:           init:    1] irq-164  :        1 11500000.mali
+[   10.975511]  [4:           init:    1] irq-165  :        5 11980000.contexthub
+[   10.975516]  [4:           init:    1] irq-167  :       15 seclog
+[   10.975521]  [4:           init:    1] irq-169  :      130 tzdev_iwi_event
+[   10.975526]  [4:           init:    1] irq-171  :       30 dw-mci
+[   10.975533]  [4:           init:    1] irq-182  :       18 ufs-srpmb
+[   10.975542]  [4:           init:    1] irq-219  :        2 muic-vbus_rid_detach
+[   10.975547]  [4:           init:    1] irq-222  :        2 muic-chgtype_attach
+[   10.975553]  [4:           init:    1] irq-232  :        2 vbusuvlo-irq
+[   10.975558]  [4:           init:    1] irq-233  :        2 vbuspok-irq
+[   10.975564]  [4:           init:    1] irq-241  :        5 aicl-irq
+[   10.975572]  [4:           init:    1] irq-270  :       14 sm5713-irq
+[   10.975578]  [4:           init:    1] irq-275  :        1 rt5665
+[   10.975583]  [4:           init:    1] irq-276  :      463 148b0000.decon_f
+[   10.975588]  [4:           init:    1] irq-277  :       20 sm5713-usbpd
+[   10.975593]  [4:           init:    1] irq-278  :        3 gpio-keys: KEY_VOLUMEDOWN
+[   10.975599]  [4:           init:    1] irq-280  :        1 gpio-keys: KEY_POWER
+[   10.975604]  [4:           init:    1] ============================================================
+[   10.975773]  [4:           init:    1] exynos_sdm_dump_secure_region: 0x82000082
+[   10.975792]  [4:           init:    1] sec_debug: Linux version 4.14.113-25741605 (dpi@21DKG919) (Android (4639204 based on r316199) clang version 6.0.1 (https://android.googlesource.com/toolchain/clang 279c0d3a962121a6d1d535e7b0b5d9d36d3c829d) (https://android.googlesource.com/toolchain/llvm aadd87ffb6a2eafcb577913073d46b20195a9cdc) (based on LLVM 6.0.1svn)) #1 SMP PREEMPT Wed Apr 10 13:26:53 KST 2024
+[   10.975792]  [4:           init:    1] 
+[   10.975802]  [4:           init:    1] sec_debug: rebooting...
+[   10.975953]  [4:           init:    1] sec_reboot (0, panic)
+[   10.976112]  [4:           init:    1] sec_debug: set magic code (0x0)
+[   10.976132]  [4:           init:    1] sec_set_reboot_magic: prev: 4e4e0000
+[   10.976137]  [4:           init:    1] sec_set_reboot_magic: set as: 4e4e0000
+=== PMSG_RAMOOPS ===
+lU Φ⌡⌡%ì8k∩4╔io_stats !@ run in light-weight mode using /sys/block/*/stat node l? Φ⌡⌡%ì8k!ÿ═io_stats !@ Failed to open pios_enable node l] Φ⌡⌡%ì8kK╓io_stats !@ found device sda (8,0) (size 122016 MBs) and set for logging. lQ Φ⌡⌡%ì8k,îπio_stats !@ found device sdb (8,16) (size 4 MBs) (No logging) lQ Φ⌡⌡%ì8k>°Φio_stats !@ found device sdc (8,32) (size 4 MBs) (No logging) lQ Φ⌡⌡%ì8k║Lεio_stats !@ found device sdd (8,48) (size 8 MBs) (No logging) lQ Φ⌡⌡%ì8ko≤io_stats !@ found device sde (8,64) (size 8 MBs) (No logging) l3 Φ %ì8k÷3¥9Tzdaemon !@TZDaemon Log started lj Φ %ì8k@╢9Tzdaemon !@[m] Current fds number: 32768; needed fds number: 48; max fds number: 32768 l: Φ %ì8kÄ╛9Tzdaemon !@[m] Probe for TZ successful l> Φ %ì8kcè└9Tzdaemon !@[m] Success to create ts_server lM Φ %ì8k¢╬┴9Tzdaemon !@[m] /vendor/bin/tzdaemon started with pid 4368 lo Φ %ì8k┼╤┬9Tzdaemon !@[ts] Failed to make directory '/data/vendor/tee/srt': No such file or directory
+ l@ Φ %ì8k4╦9Tzdaemon !@[ts] SWd readiness: got event:0x1 ls Φ %ì8k╝Å:Tzdaemon !@[ts] +++ Session established: session_id:5868efd0-0000-0000-0200-0010a5d6a128 ++++ 
+ l> Φ %ì8k°:Tzdaemon !@[ts] Tzdaemon property is Ready l? Φ %ì8k≤╫:Tzdaemon !@[ts] Root TA notified ACSD Ready l= Φ %ì8k.|α:tzts_daemon !@TSDaemon started
+ [main:58] lL Φ %ì8kfQΣ:tzts_daemon !@entering ACSD thread
+ [run_acsd_thread:57] li ΦlU Φ %ì8k─σ: %ì8k6÷Σ:tzts_daemon tzts_daemon !@establishing IWd connection to ACSD (probe 0/50)
+ [run_acsd_thread:120] !@entering property thread
+ [run_property_thread:183] lX Φ %ì8kï┼σ:lV Φtzts_daemon  %ì8kN∞σ:!@creating ACSD IWd client socket
+ [run_acsd_thread:121] tzts_daemon !@waiting for property... 0
+ [run_property_thread:186] lV Φ %ì8k▀τ:tzts_daemon !@connecting to ACSD IWd server
+ [run_acsd_thread:123] lX Φ %ì8kPσ∞:tzts_daemon !@ACSD IWd connection established
+ [run_acsd_thread:131] l[ Φ %ì8kA∩:tzts_daemon !@tracking ACSD IWd connection state
+ [run_acsd_thread:149] ll Φ %ì8k$º∩:tzts_daemon !@driver loader service initialization... [driver_ta_loader_thread_func:365] lq Φ &ì8k╪Öftzts_daemon !@Trying to load: 00000000-0000-0000-0000-4d53546d7374 [run_driver_ta_loader:165] l` Φ &ì8kÉtzts_daemon !@driver waiter thread created [initialize_driver_ta_waiter:461] lq Φ &ì8kæ<ætzts_daemon !@Trying to load: 00000000-0000-0000-0000-564c544b4456 [run_driver_ta_loader:165] l` Φ &ì8kF⌡▒tzts_daemon !@driver waiter thread created [initialize_driver_ta_waiter:461] lq Φ &ì8k╕	│tzts_daemon !@Trying to load: 00000000-0000-0000-0000-00535453540b [run_driver_ta_loader:165] l` Φ &ì8k╨I╓tzts_daemon !@driver waiter thread created [initialize_driver_ta_waiter:461] lT Φ &ì8k&y╫tzts_daemon !@3 driver(s) were loaded [run_driver_ta_loader:226] lV Φ &ì8kvC#tzts_daemon !@waiting for property... 1
+ [run_property_thread:186] li Φ &ì8kîm#tzts_daemon !@vendor.tzts_daemon property = Ready, cnt = 1
+ [run_property_thread:188] lq Φ⌡⌡'ì8k▄oⁿio_stats !@   8,0 r 6357 512016 w 135 2576 d 0 0 f 0 0 iot 2000 0 th 0 0 0 pt 0 inp 0 0 8.026 lj ∙(ì8k~v╟keystore2/km_compat !@ convertKeyParametersToLegacy : KM_TAG_SAMSUNG_ROT_REQUIRED = 10 lu Φ⌡⌡)ì8ké╪io_stats !@   8,0 r 6976 576424 w 436 127128 d 0 0 f 0 0 iot 2564 0 th 0 0 0 pt 0 inp 0 42 10.027 === VENDOR_FSTAB ===
+mount: '/dev/block/by-name/vendor'->'/vendor': No such file or directory
+-rw-r--r-- 1 root root 2219__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2008-12-31 09:00 /vendor/etc/fstab.exynos9611
+-rw-r--r-- 1 root root  493 2008-12-31 09:00 /vendor/etc/fstab.ramplus
+# Android fstab file.
+#<src>                  <mnt_point>         <type>    <mnt_flags and options>                               <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+system		/system		ext4		ro,barrier=1		wait,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey
+vendor		/vendor		ext4		ro,barrier=1		wait,avb,logical,first_stage_mount
+product		/product	ext4		ro,errors=panic		wait,avb,logical,first_stage_mount
+odm			/odm		ext4		ro,errors=panic		wait,avb,logical,first_stage_mount
+
+/dev/block/by-name/prism	/prism	ext4	ro,barrier=1	nofail,avb,first_stage_mount
+/dev/block/by-name/optics	/optics	ext4	ro,barrier=1	nofail,avb,first_stage_mount
+/dev/block/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check
+
+/dev/block/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/userdata	/data	f2fs	noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678	latemount,wait,check,fileencryption=ice,quota,reservedsize=128M,checkpoint=fs
+/dev/block/by-name/efs	/mnt/vendor/efs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/cpefs	/mnt/vendor/cpefs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check,nofail
+/dev/block/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+
+# VOLD:fstab.exynos9610
+#/dev/block/platform/13500000.dwmmc0/by-name/hidden                  /preload    ext4    defaults    voldmanaged=preload:auto
+/devices/platform/13550000.dwmmc2/mmc_host/*                         auto        vfat    defaults    voldmanaged=sdcard:auto
+/devices/platform/13200000.usb/13200000.dwc3/xhci-hcd.2.auto/usb*    auto        auto    defaults    voldmanaged=usb:auto
+
+/dev/block/zram0	none		swap	defaults	zramsize=2684354560,max_comp_streams=8
+umount: /vendor: Device or resource busy
+=== CRYPTO_TEE ===
+root            12 [tz_worker_threa]
+root            18 [tz_worker_threa]
+root            25 [tz_worker_threa]
+root            32 [tz_worker_threa]
+root            39 [tz_worker_threa]
+root            46 [tz_worker_threa]
+root            53 [tz_worker_threa]
+root            60 [tz_worker_threa]
+root          1734 [tzlog]
+root          1735 [tz_iwsock]
+system        4186 tzdaemon
+root          4199 tzts_daemon
+root          4234 android.hardware.keymaster@4.0-service.samsung
+root          4235 android.hardware.gatekeeper@1.0-service
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 23:08 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2027-01-01 13:51 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2027-01-01 23:08 00000000-0000-0000-0000-564c544b5052-2147483648
+17
+0
+0
+=== MTP_DMCTL_EFS ===
+mtp,adb
+mtp,adb
+total 0
+dr-x------ 1 shell shell   0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 23:38 .
+drwxrwx--- 5 shell shell 100 2027-01-01 23:38 ..
+-rw------- 1 shell shell   0 2027-01-01 23:38 ep0
+-rw------- 1 shell shell   0 2027-01-01 23:38 ep1
+-rw------- 1 shell shell   0 2027-01-01 23:38 ep2
+-rw------- 1 shell shell   0 2027-01-01 23:38 ep3
+Available Device Mapper Devices:
+product              : 253:2
+vendor               : 253:1
+system               : 253:0
+odm                  : 253:3
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check flags=display="EFS";backup=1
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check,nofail flags=display="CPEFS";backup=1

@@ -1,0 +1,284 @@
+# Breez v1 (HyperOS 4 EU/EEA for Samsung Galaxy F41 SM-F415F)
+# Maintainer: Anshul
+# Base: At30c/HyOS990 (GPL-3.0-or-later, vendored under hyperos/)
+# Donor: amethyst_eea_global (OS4.0.2.0.XOPEUXM, Android 17)
+#
+# Completely isolated from twrp/ and .github/workflows/build.yml (Android 17 TWRP stays untouched).
+# Fixes the bloated ~7.4 GB double-ZIP download:
+#   - build_ota defaults to false (skips OTA completely, saves ~16 min + ~3.6 GB download)
+#   - Recovery ZIP is uploaded immediately as its own artifact (Breez-v1-f41-recovery)
+#   - Optional OTA (when build_ota=true) uploads separately as Breez-v1-f41-ota
+
+name: Build Breez v1
+run-name: Breez v1 f41 (OTA=${{ inputs.build_ota }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_ota:
+        description: Build full A/B OTA ZIP too? (false skips OTA, saves ~16 min & ~3.6 GB download)
+        type: boolean
+        required: true
+        default: false
+      sbl_ref:
+        description: ShitBootloader branch, tag or commit
+        type: string
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-breez-f41
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      DEVICE: f41
+      DEBIAN_FRONTEND: noninteractive
+    defaults:
+      run:
+        working-directory: repo/hyperos
+    steps:
+      - name: Checkout repository (hyperos/)
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Checkout ShitBootloader
+        uses: actions/checkout@v4
+        with:
+          repository: At30c/ShitBootloader
+          ref: ${{ inputs.sbl_ref }}
+          path: repo/ShitBootloader
+
+      - name: Verify Breez v1 config
+        run: |
+          [[ -f devices/$DEVICE/device.conf ]] || { echo "::error::missing devices/$DEVICE/device.conf"; exit 1; }
+          [[ -f platforms/exynos9611/hyperos-amethyst-eu.conf ]] || { echo "::error::missing hyperos-amethyst-eu.conf"; exit 1; }
+          echo "=== version.conf ==="
+          cat configs/version.conf
+          echo "=== donor config ==="
+          grep -v '^#' platforms/exynos9611/hyperos-amethyst-eu.conf
+          echo "ShitBootloader: $(git -C ../ShitBootloader log -1 --format='%h %s')"
+
+      - name: Free disk space
+        working-directory: .
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost \
+              /usr/local/share/powershell /usr/local/share/swift /usr/local/.ghcup /opt/microsoft /opt/google
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h / /mnt
+
+      - name: Place out/
+        id: place
+        run: |
+          root=$(df --output=avail -B1 / | tail -1); mnt=$(df --output=avail -B1 /mnt | tail -1)
+          if (( mnt > root )); then
+              sudo mkdir -p /mnt/breez-out
+              sudo chown "$(id -u):$(id -g)" /mnt/breez-out
+              ln -s /mnt/breez-out out
+          else
+              mkdir -p out
+          fi
+          echo "out/ on $(df --output=target out/ | tail -1): $(df -h --output=avail out/ | tail -1) free"
+          echo "out=$(readlink -f out)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ steps.place.outputs.out }}/.cache/ccache-kernel
+            ~/.cache/ccache
+          key: ccache-breez-f41-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-breez-f41-
+
+      - name: Signing keys (testkeys fallback unless secret set)
+        id: keys
+        env:
+          KEYS: ${{ secrets.HYOS_RELEASE_KEYS }}
+        run: |
+          if [[ -n $KEYS ]]; then
+              install -d -m 700 ~/.hyos990-keys
+              printf '%s' "$KEYS" | base64 -d | tar -xz -C ~/.hyos990-keys
+              chmod 600 ~/.hyos990-keys/*
+              echo "suffix=" >> "$GITHUB_OUTPUT"
+          else
+              echo "::notice::HYOS_RELEASE_KEYS not set; signing Breez v1 with AOSP testkeys."
+              echo "suffix=-testkeys" >> "$GITHUB_OUTPUT"
+          fi
+          bash scripts/release_keys.sh status
+
+      - name: Install dependencies
+        run: ./build.sh "$DEVICE" --to deps
+
+      - name: Install ShitBootloader dependencies
+        working-directory: repo/ShitBootloader
+        run: |
+          SBL_NDK_DIR="$(readlink -f ../hyperos/out)/tools/audio/ndk-r25c" bash scripts/dependencies.sh install
+          SBL_NDK_DIR="$(readlink -f ../hyperos/out)/tools/audio/ndk-r25c" bash scripts/dependencies.sh check
+
+      - name: Download amethyst_eea_global (OS4.0.2.0.XOPEUXM)
+        run: |
+          source scripts/dependencies.sh >/dev/null
+          source scripts/device.sh
+          hyos_load_device "$DEVICE"
+          bash scripts/downloader.sh hyperos download --config "$HYOS_PLAT_HYPEROS_CONFIG"
+          ls -la "out/downloads/hyperos/$(hyos_donor_value DEVICE)/"
+          df -h out/ | tail -1
+
+      - name: Extract donor and LineageOS f41 vendor
+        run: |
+          ./build.sh "$DEVICE" --from extract --to extract
+          echo "=== DONOR PRODUCT APPS (BEFORE DEBLOAT) ==="
+          find out/extract/hyperos/amethyst/fs/product -maxdepth 2 -type d \( -path '*/app/*' -o -path '*/priv-app/*' -o -path '*/data-app/*' \) 2>/dev/null | sort || true
+          echo "=== DONOR SYSTEM_EXT APPS ==="
+          find out/extract/hyperos/amethyst/fs/system_ext -maxdepth 2 -type d \( -path '*/app/*' -o -path '*/priv-app/*' \) 2>/dev/null | sort || true
+          df -h out/ | tail -1
+
+      - name: Fetch enabled module blobs (skips nezha_global & rodin)
+        run: |
+          source scripts/dependencies.sh >/dev/null
+          source scripts/device.sh
+          hyos_load_device "$DEVICE"
+          dirs=(port "$HYOS_PLATFORM_DIR/port")
+          while IFS= read -r d; do [[ -z $d ]] || dirs+=("$d/port"); done <<< "$HYOS_DEVICE_LAYERS"
+          mapfile -t confs < <(find "${dirs[@]}" -name module.conf 2>/dev/null)
+          recipes=$(for c in "${confs[@]}"; do
+              grep -q '^ENABLED=false' "$c" && continue
+              grep -q '^REQUIRES=.*ESIM_SLOT=' "$c" && continue
+              sed -n 's/^BLOBS=//p' "$c"
+          done | tr ' ' '\n' | sed '/^$/d' | sort -u)
+          echo "Required blob recipes: ${recipes:-none}"
+          missing=()
+          for r in $recipes; do
+              if bash scripts/blobs.sh path "$r" >/dev/null 2>&1; then
+                  echo "$r: already in place"
+              else
+                  missing+=("$r")
+              fi
+          done
+          if (( ${#missing[@]} )); then
+              bash scripts/dependencies.sh install blobs
+              bash scripts/dependencies.sh install blobs-samsung
+          fi
+          for r in "${missing[@]}"; do
+              bash scripts/blobs.sh fetch "$r" --local --prune
+          done
+          df -h out/ | tail -1
+
+      - name: Build Breez v1 (kernel to recovery ZIP)
+        id: build
+        run: |
+          ./build.sh "$DEVICE" --from kernel --to package --format zip
+          echo "=== REMAINING PRODUCT APPS (AFTER DEBLOAT) ==="
+          find "out/port/${DEVICE}-lineage/fs/product" -maxdepth 2 -type d \( -path '*/app/*' -o -path '*/priv-app/*' -o -path '*/data-app/*' \) 2>/dev/null | sort || true
+          df -h out/ | tail -1
+
+      - name: Save ccache
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ steps.place.outputs.out }}/.cache/ccache-kernel
+            ~/.cache/ccache
+          key: ccache-breez-f41-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Verify super partition budget & collect Recovery ZIP
+        id: collect_recovery
+        run: |
+          set -Eeuo pipefail
+          source scripts/dependencies.sh >/dev/null
+          source scripts/device.sh
+          hyos_load_device "$DEVICE"
+          imgdir="out/images/${DEVICE}-lineage"
+          pkgdir="out/package/${DEVICE}-lineage"
+          art="out/artifact-recovery"
+          rm -rf -- "$art"
+          mkdir -p -- "$art"
+
+          total=0
+          {
+              echo "Breez v1 Partition Sizes (SM-F415F)"
+              echo "SUPER_SIZE=${HYOS_DEV_SUPER_SIZE} bytes"
+              echo "SUPER_GROUP_SIZE=${HYOS_DEV_SUPER_GROUP_SIZE} bytes"
+              echo "----------------------------------------"
+          } > "$art/partition_sizes.txt"
+
+          for p in $HYOS_DEV_PARTITIONS; do
+              f="$imgdir/$p.img"
+              if [[ -f $f ]]; then
+                  sz=$(stat -c '%s' "$f")
+                  total=$(( total + sz ))
+                  printf '%-14s %12d bytes (%6.2f MiB)\n' "$p.img" "$sz" "$(awk "BEGIN{print $sz/1048576}")" | tee -a "$art/partition_sizes.txt"
+              fi
+          done
+
+          margin=$(( HYOS_DEV_SUPER_GROUP_SIZE - total ))
+          {
+              echo "----------------------------------------"
+              printf '%-14s %12d bytes (%6.2f GiB)\n' "TOTAL" "$total" "$(awk "BEGIN{print $total/1073741824}")"
+              printf '%-14s %12d bytes (%6.2f MiB)\n' "FREE MARGIN" "$margin" "$(awk "BEGIN{print $margin/1048576}")"
+          } | tee -a "$art/partition_sizes.txt"
+
+          if (( total > HYOS_DEV_SUPER_GROUP_SIZE )); then
+              echo "::error::Images exceed SUPER_GROUP_SIZE ($total > $HYOS_DEV_SUPER_GROUP_SIZE)! Debloat more before flashing."
+              exit 1
+          fi
+
+          src_zip=$(find "$pkgdir" -maxdepth 1 -type f ! -name 'HyOS990_kernel_*' -name 'HyOS990_*_[0-9]*.zip' | sort | tail -1)
+          [[ -f $src_zip ]] || { echo "::error::Recovery ZIP not found in $pkgdir"; ls -la "$pkgdir"; exit 1; }
+          build_date=$(date -u +%Y%m%d)
+          out_name="Breez_v1_${DEVICE}_${build_date}${GITHUB_SHA:+_$(echo "$GITHUB_SHA" | cut -c1-7)}${{ steps.keys.outputs.suffix }}.zip"
+          cp -l -- "$src_zip" "$art/$out_name"
+          (cd "$art" && sha256sum "$out_name" partition_sizes.txt > SHA256SUMS && cat SHA256SUMS)
+          ls -lh "$art"
+
+      - name: Upload Recovery ZIP immediately (downloadable now)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Breez-v1-f41-recovery
+          path: repo/hyperos/out/artifact-recovery/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Build optional full A/B OTA (only when build_ota=true)
+        if: inputs.build_ota == true
+        run: |
+          bash scripts/ota_payload.sh "$DEVICE"
+          ota="out/ota/${DEVICE}-lineage"
+          art="out/artifact-ota"
+          rm -rf -- "$art"
+          mkdir -p -- "$art"
+          find "$ota" -maxdepth 1 -type f \( -name '*_ota.zip' -o -name 'ota_info*.txt' -o -name origin.txt \) -exec cp -l -t "$art" {} +
+          (cd "$art" && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+
+      - name: Upload optional OTA ZIP separately
+        if: inputs.build_ota == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: Breez-v1-f41-ota
+          path: repo/hyperos/out/artifact-ota/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: End of build log on failure
+        if: failure()
+        run: |
+          f=$(ls -t out/logs/build/*.log 2>/dev/null | head -1)
+          [[ -z $f ]] || { echo "== $f"; tail -n 120 "$f"; }
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs-breez-f41
+          path: repo/hyperos/out/logs/
+          retention-days: 7
+          if-no-files-found: ignore

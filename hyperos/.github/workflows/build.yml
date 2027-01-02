@@ -1,0 +1,332 @@
+# HyOS990: full ROM build on a GitHub runner (manual start), where every build runs since 25/12/2026:
+# the recovery ZIP, the full A/B OTA ZIP and the incremental A/B OTA from a published version (input
+# ota_base, default the latest; its base is rebuilt from that version's published full OTA) come back
+# as a short-lived artifact; nothing is published. By At30c, GPL-3.0-or-later.
+#
+# Inputs from outside the repository, all fetched by the job:
+# - the HyperOS donor of the device's platform (nezha CN, the version of blobs/nezha, for the S20+; the
+#   VERSION of the platform's HYPEROS_CONFIG otherwise, rodin CN on the Exynos 9611 since 27/12/2026), the
+#   device's LineageOS 24.0 vendor, the nezha global ROM (eSIM LPA) and the rodin ROM (camera blobs, only
+#   for a device whose modules use them), from their official sources (scripts/downloader.sh, lineage_vendor.sh,
+#   blobs.sh --local), and the other blob recipes of the device's modules (the stock S20+ 5G firmware
+#   of blobs/y2s from the Samsung server, for the face unlock); each extra ROM or firmware is deleted
+#   as soon as its files are taken;
+# - the ShitBootloader (public At30c/ShitBootloader), checked out next to this repository where
+#   scripts/kernel_slot.sh looks for it (HYOS_SBL_DIR default ../ShitBootloader);
+# - the private release keys (scripts/release_keys.sh), from the HYOS_RELEASE_KEYS secret (base64 of
+#   a tar.gz of ~/.hyos990-keys), which only the owner creates. Without it the build signs with the
+#   public AOSP test keys and says so (warning, artifact name ending in -testkeys): such a build is for
+#   testing only, its OTA cannot update a device that runs a release build (since 23/12/2026; before,
+#   the job stopped).
+# Disk: about 100 GB at the peak (docs/ci.md), so the job frees the preinstalled toolchains and puts
+# out/ on the larger of / and /mnt.
+name: Build
+run-name: build ${{ inputs.device }} (SBL ${{ inputs.sbl_ref }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Device (devices/<device>)
+        required: true
+        default: y2slte
+      sbl_ref:
+        description: ShitBootloader branch, tag or commit
+        required: true
+        default: main
+      ota_base:
+        description: Incremental OTA from this published version (latest, a version such as 0.4.3, or none)
+        required: true
+        default: latest
+
+# contents: write only to read the draft release that keeps the pinned LineageOS vendor (drafts are
+# visible to accounts with push access); nothing is pushed or published.
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ inputs.device }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      DEVICE: ${{ inputs.device }}
+      DEBIAN_FRONTEND: noninteractive
+    defaults:
+      run:
+        working-directory: HyOS990
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: HyOS990
+
+      - uses: actions/checkout@v4
+        with:
+          repository: At30c/ShitBootloader
+          ref: ${{ inputs.sbl_ref }}
+          path: ShitBootloader
+
+      - name: Check the device
+        run: |
+          [[ $DEVICE =~ ^[a-z0-9]+$ && -f devices/$DEVICE/device.conf ]] || { echo "::error::unknown device: $DEVICE"; exit 1; }
+          echo "ShitBootloader $(git -C ../ShitBootloader log -1 --format='%h %s')"
+
+      - name: Free disk space
+        working-directory: .
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost \
+              /usr/local/share/powershell /usr/share/swift /usr/local/.ghcup /opt/microsoft /opt/google
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h / /mnt
+
+      # out/ goes to the filesystem with more free space, as a symlink, so the scripts keep their paths.
+      - name: Place out/
+        id: place
+        run: |
+          root=$(df --output=avail -B1 / | tail -1); mnt=$(df --output=avail -B1 /mnt | tail -1)
+          if (( mnt > root )); then
+              sudo mkdir -p /mnt/hyos-out; sudo chown "$(id -u):$(id -g)" /mnt/hyos-out; ln -s /mnt/hyos-out out
+          else
+              mkdir -p out
+          fi
+          echo "out/ on $(df --output=target out/ | tail -1): $(df -h --output=avail out/ | tail -1) free"
+          echo "out=$(readlink -f out)" >> "$GITHUB_OUTPUT"
+
+      # ccache across runs (a runner starts empty): the kernel cache of scripts/lineage_kernel.sh
+      # (out/.cache/ccache-kernel, about 1 GB for the real and the loader kernel) and the default one of
+      # the android-tools and erofs-utils builds. The newest cache of the device is restored; a new one
+      # is saved at the end of every run that reached the build, also a failed one.
+      - name: Restore ccache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ steps.place.outputs.out }}/.cache/ccache-kernel
+            ~/.cache/ccache
+          key: ccache-${{ inputs.device }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ccache-${{ inputs.device }}-
+
+      # Without the secret scripts/release_keys.sh falls back to the public test keys of security/.
+      - name: Release keys
+        id: keys
+        env:
+          KEYS: ${{ secrets.HYOS_RELEASE_KEYS }}
+        run: |
+          if [[ -n $KEYS ]]; then
+              install -d -m 700 ~/.hyos990-keys
+              printf '%s' "$KEYS" | base64 -d | tar -xz -C ~/.hyos990-keys
+              chmod 600 ~/.hyos990-keys/*
+              echo "suffix=" >> "$GITHUB_OUTPUT"
+          else
+              echo "::warning::HYOS_RELEASE_KEYS secret missing: signing with the public test keys (test build only, its OTA cannot update a release build)"
+              echo "suffix=-testkeys" >> "$GITHUB_OUTPUT"
+          fi
+          bash scripts/release_keys.sh status
+
+      - name: Dependencies
+        run: ./build.sh "$DEVICE" --to deps
+
+      # The ShitBootloader has its own catalog (scripts/dependencies.sh of that repository): mkbootimg,
+      # stb_truetype.h and the Roboto font in its out/tools, with HyOS990's NDK r25c (SBL_NDK_DIR). Missing
+      # until 23/12/2026: the package stage stopped on them after kernel, port and images had passed
+      # (run 51306292179; most likely 49375154357 of 14/12 too).
+      - name: ShitBootloader dependencies
+        working-directory: ShitBootloader
+        run: |
+          SBL_NDK_DIR="$(readlink -f ../HyOS990/out)/tools/audio/ndk-r25c" bash scripts/dependencies.sh install
+          SBL_NDK_DIR="$(readlink -f ../HyOS990/out)/tools/audio/ndk-r25c" bash scripts/dependencies.sh check
+
+      # The donor is pinned to the nezha blob recipe (blobs/nezha/device-blob.conf: the HyperOS of the
+      # last release, with its direct URL and MD5), not to the newest one in the catalog: the catalog
+      # drops older versions, and a newer donor would change more than this build means to. blobs.sh
+      # downloads that package (aria2c over the Xiaomi hosts, MD5 checked) and takes the nezha camera
+      # blobs from it; the download stage of build.sh is skipped and the extraction uses that package.
+      # Another platform donor (rodin on the Exynos 9611 since 27/12/2026) is pinned by VERSION in the
+      # platform's HYPEROS_CONFIG and comes from scripts/downloader.sh (aria2c over the Xiaomi hosts, MD5).
+      - name: Donor (nezha by its blob recipe, any other by its HyperOS config)
+        run: |
+          source scripts/dependencies.sh >/dev/null; source scripts/device.sh; hyos_load_device "$DEVICE"
+          donor=$(hyos_donor_value DEVICE)
+          if [[ $donor == nezha ]]; then
+              bash scripts/blobs.sh fetch nezha --local
+          else
+              bash scripts/downloader.sh hyperos download --config "$HYOS_PLAT_HYPEROS_CONFIG"
+          fi
+          ls -la "out/downloads/hyperos/$donor/"
+          df -h out/ | tail -1
+
+      # Nightlies leave the LineageOS mirror after a few weeks: a copy of an old pinned nightly is an asset
+      # of a draft release of this repository (scripts/dependencies.sh HYOS_LINEAGE_VENDOR_*). When the
+      # pinned nightly has no such copy, lineage_vendor.sh downloads it from HYOS_LINEAGE_VENDOR_URL (the
+      # official mirror) in the extract step; both paths check its SHA-256.
+      - name: LineageOS vendor (pinned copy, when kept)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The device's vendor entries (VENDOR_CATALOG: HYOS_LINEAGE_VENDOR for y2s/y2slte, HYOS_LINEAGE_VENDOR_F41).
+          source scripts/dependencies.sh >/dev/null; source scripts/device.sh; hyos_load_device "$DEVICE"
+          cat=$HYOS_DEV_VENDOR_CATALOG codename=$HYOS_DEV_VENDOR_CODENAME
+          name=$(sed -n "s/^${cat}_VERSION=//p" scripts/dependencies.sh).zip
+          sum=$(sed -n "s/^${cat}_SHA256=//p" scripts/dependencies.sh)
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+              -q ".[] | select(.draft) | .assets[] | select(.name == \"$name\") | .id" | head -1)
+          if [[ -z $id ]]; then
+              echo "::notice::$name is not kept in a draft release: the extract step downloads it from the LineageOS mirror"
+              exit 0
+          fi
+          mkdir -p "out/downloads/lineage/$codename"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$id" > "out/downloads/lineage/$codename/$name"
+          echo "$sum  out/downloads/lineage/$codename/$name" | sha256sum -c
+
+      # The donor package stays: the package stage takes the HyperOS first-stage ramdisk from it
+      # (scripts/hyperos_ramdisk.sh), and the runner keeps about 95 GB free after the extraction.
+      - name: Extract the donor and the vendor
+        run: |
+          ./build.sh "$DEVICE" --from extract --to extract
+          df -h out/ | tail -1
+
+      # Only for a device with an enabled module that uses them (the S20+ MIVI camera); the Exynos 9611 has
+      # none, and rodin is its donor anyway.
+      - name: rodin camera blobs
+        run: |
+          source scripts/dependencies.sh >/dev/null; source scripts/device.sh; hyos_load_device "$DEVICE"
+          dirs=(port "$HYOS_PLATFORM_DIR/port")
+          while IFS= read -r d; do [[ -z $d ]] || dirs+=("$d/port"); done <<< "$HYOS_DEVICE_LAYERS"
+          users=$(find "${dirs[@]}" -name module.conf -exec grep -lE '^BLOBS=(.* )?rodin( |$)' {} + 2>/dev/null |
+              while IFS= read -r c; do grep -q '^ENABLED=false' "$c" || echo "$c"; done)
+          if [[ -z $users ]]; then echo "No module of $DEVICE uses the rodin blobs."; exit 0; fi
+          bash scripts/blobs.sh fetch rodin --local --prune
+          df -h out/ | tail -1
+
+      # The global eSIM LPA and the Gboard are blobs of blobs/nezha_global (since 29/12/2026 the LPA no
+      # longer goes through scripts/lpa_global.sh): its global package, pinned there (the one of the 0.2.9
+      # LPA; the catalog lists only the newest global builds, some without an MD5), goes once its files
+      # are taken.
+      - name: Global eSIM LPA and Gboard (blobs/nezha_global)
+        run: |
+          bash scripts/blobs.sh fetch nezha_global --local --prune
+          rm -rf out/downloads/hyperos/nezha_global out/extract/hyperos/nezha_global
+          df -h out/ | tail -1
+
+      # Any other blob recipe of the device's modules (BLOBS= in the module.conf files of its layers),
+      # each package deleted as soon as its files are taken: the port stage would fetch a missing one
+      # itself and keep its package (the Samsung firmware of blobs/y2s, 7.3 GB, for vendor/Samsung face
+      # unlock). Recipes already in place (nezha, the donor, must stay) are left alone.
+      - name: Other blobs of the device's modules
+        run: |
+          source scripts/dependencies.sh >/dev/null; source scripts/device.sh; hyos_load_device "$DEVICE"
+          dirs=(port "$HYOS_PLATFORM_DIR/port")
+          while IFS= read -r d; do [[ -z $d ]] || dirs+=("$d/port"); done <<< "$HYOS_DEVICE_LAYERS"
+          mapfile -t confs < <(find "${dirs[@]}" -name module.conf 2>/dev/null)
+          recipes=$(for c in "${confs[@]}"; do grep -q '^ENABLED=false' "$c" || sed -n 's/^BLOBS=//p' "$c"; done |
+              tr ' ' '\n' | sed '/^$/d' | sort -u)
+          missing=()
+          for r in $recipes; do
+              if bash scripts/blobs.sh path "$r" >/dev/null 2>&1; then echo "$r: in place"; else missing+=("$r"); fi
+          done
+          # The blob tools (samloader for a Samsung recipe) are not part of the build dependencies: run
+          # 51846463187 stopped on "samloader: command not found".
+          if (( ${#missing[@]} )); then
+              bash scripts/dependencies.sh install blobs
+              bash scripts/dependencies.sh install blobs-samsung
+          fi
+          for r in "${missing[@]}"; do bash scripts/blobs.sh fetch "$r" --local --prune; done
+          df -h out/ | tail -1
+
+      - name: Build (kernel to package)
+        id: build
+        run: |
+          ./build.sh "$DEVICE" --from kernel --to package --format zip
+          df -h out/ | tail -1
+
+      - name: ccache statistics
+        if: always() && steps.build.outcome != 'skipped'
+        run: CCACHE_DIR=out/.cache/ccache-kernel ccache -s || true
+
+      - name: Save ccache
+        if: always() && steps.build.outcome != 'skipped'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ steps.place.outputs.out }}/.cache/ccache-kernel
+            ~/.cache/ccache
+          key: ccache-${{ inputs.device }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Full A/B OTA
+        run: bash scripts/ota_payload.sh "$DEVICE"
+
+      # The donor and vendor extractions and downloads are not needed after the images; their ~30 GB
+      # make room for the base of the incremental (about 7.5 GB of images, plus the 6 GB published
+      # package while it is extracted).
+      - name: Free the extractions
+        if: inputs.ota_base != 'none'
+        run: |
+          rm -rf out/extract out/downloads
+          df -h out/ | tail -1
+
+      # The base of the incremental is rebuilt from the full OTA of that version published in the OTA
+      # repository (scripts/ota_base.sh: parts joined, MD5 and every image hash checked), so no saved
+      # base is needed. A failure here leaves the full OTA in the artifact, with a warning.
+      - name: Incremental A/B OTA
+        id: incremental
+        if: inputs.ota_base != 'none'
+        continue-on-error: true
+        env:
+          OTA_BASE: ${{ inputs.ota_base }}
+        run: |
+          [[ $OTA_BASE == latest || $OTA_BASE =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::invalid ota_base: $OTA_BASE"; exit 1; }
+          base=$(bash scripts/ota_base.sh "$DEVICE" --version "$OTA_BASE")
+          if [[ ${base##*/} == "$(sed -n 's/^VERSION=//p' configs/version.conf)" ]]; then
+              echo "::notice::the base ${base##*/} is the version being built: no incremental"; exit 0
+          fi
+          bash scripts/ota_payload.sh "$DEVICE" --base "$base" --delta-only
+          df -h out/ | tail -1
+
+      - name: Incremental OTA missing
+        if: steps.incremental.outcome == 'failure'
+        run: echo "::warning::incremental OTA not made (see the Incremental A/B OTA step); the artifact has the full OTA"
+
+      # The OTA packages come from out/ota (scripts/ota_payload.sh), the recovery ZIP from out/package;
+      # hard links, as the packages are several GB each and out/artifact is on the same filesystem.
+      - name: Collect
+        id: collect
+        run: |
+          pkg=out/package/$DEVICE-lineage ota=out/ota/$DEVICE-lineage
+          mkdir -p out/artifact
+          find "$pkg" -maxdepth 1 -type f ! -name "HyOS990_kernel_*" -name "HyOS990_*_[0-9]*.zip" \
+              -newer devices/$DEVICE/device.conf -exec cp -l -t out/artifact {} +
+          find "$ota" -maxdepth 1 -type f \( -name 'HyOS990_*_ota.zip' -o -name 'ota_info*.txt' -o -name origin.txt \) \
+              -newer devices/$DEVICE/device.conf -exec cp -l -t out/artifact {} +
+          ls out/artifact/*_ota.zip > /dev/null || { echo "::error::no OTA package in $ota"; exit 1; }
+          # The ShitBootloader loader and slot kernel (S20+); a device without kernel slots (f41) has no kernel-slot/.
+          [[ ! -d $pkg/kernel-slot ]] || cp -t out/artifact "$pkg"/kernel-slot/loader.img "$pkg"/kernel-slot/boot_slot.img
+          (cd out/artifact && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          version=$(sed -n 's/^VERSION=//p' configs/version.conf)
+          echo "name=HyOS990-$DEVICE-$version-$(git rev-parse --short HEAD)${{ steps.keys.outputs.suffix }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.collect.outputs.name }}
+          path: HyOS990/out/artifact/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+      # The job log is kept 90 days, the log artifact 7: the cause of the failure of 14/12 (run
+      # 49375154357) was lost with its artifact.
+      - name: End of the build log on failure
+        if: failure()
+        run: |
+          f=$(ls -t out/logs/build/*.log 2>/dev/null | head -1)
+          [[ -z $f ]] || { echo "== $f"; tail -n 120 "$f"; }
+
+      - name: Logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs-${{ inputs.device }}
+          path: HyOS990/out/logs/
+          retention-days: 7
+          if-no-files-found: ignore

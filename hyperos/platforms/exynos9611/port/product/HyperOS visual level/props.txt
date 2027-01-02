@@ -1,0 +1,19 @@
+# mist (Redmi Note 17) declares the lowest computility level (1) and no background blur. MiuiBooster
+# ComputilityLevelUtils accepts cpu/gpu/device levels 1..4 (LOW, MID, HIGH, ULTRA) and versions 2024..2050.
+# MID with blur was tested on the Galaxy M21s on 20/12/2026 (smooth with the UI scheduling boost). The glass
+# material (persist.sys.bionic_material_supported, advanced_visual_release 3) made the cards opaque: left off.
+persist.sys.computilityV2.cpulevel=2
+persist.sys.computilityV2.gpulevel=2
+persist.sys.computilityV2.devicelevel=2
+persist.sys.background_blur_supported=true
+# "Advanced textures" (Settings.Secure background_blur_enable, default from this prop) off by default (27/12/2026): with it
+# on, the control center and notification cards use the view-level blur, which draws nothing on the Exynos 9611 (the
+# amethyst SystemUI leaves them transparent, the mist one opaque); off, they are the regular translucent cards and the
+# background stays blurred (tested on the M21s). The switch stays in Settings (background_blur_supported).
+persist.sys.background_blur_status_default=false
+persist.sys.background_blur_version=2
+# SurfaceFlinger initBootProperties turns smooth corners and Mi shadows off when the old (V1) computility level is
+# 3 or lower (mist: cpu 2, gpu 1), but the control center material blur (hwui MiBlurBlend) always calls
+# SmoothCorner, whose per-thread object then does not exist: SystemUI crashed (SIGSEGV) when the control center
+# opened. 1 is the Xiaomi override that keeps them on (2 forces them off).
+persist.sys.smoothcorner_mishadow_overlay=1

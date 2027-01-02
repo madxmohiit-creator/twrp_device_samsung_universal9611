@@ -1,0 +1,15 @@
+# 26/12/2026, owner's request (M21s, 0.4.3, 2 days up; PSS measured live). Six were disabled live first (no crash, the
+# launcher and SystemUI stayed up, +130 MB available at once); metoknlp was removed for user 0 instead, since HyperOS
+# turns it back on at boot.
+# Kept since 27/12/2026 (owner): Xiaomi interconnectivity (mi_connect_service) and Milink (MiLinkOS4Cn,
+# MiLinkOS4CnLiteV2 on mist), which HyperOS interconnectivity and screen casting need.
+# Xiaomi telemetry (com.miui.analytics, bound by the top app, 19 MB).
+app/AnalyticsCore
+# Xiaomi network location (com.xiaomi.metoknlp, 21 MB): network, fused and geocoder provider of the CN base.
+priv-app/MetokNLP
+# App Vault, the launcher's left screen (com.miui.personalassistant, bound by the launcher, 57 MB).
+priv-app/MIUIPersonalAssistantPhoneOS4
+# Xiaomi search bar (com.android.quicksearchbox, bound by the launcher, 64 MB).
+priv-app/MIUIQuickSearchBox
+# Overlay of the PowerInsight app removed from system_ext.
+overlay/MiuiPowerInsightOverlay.apk

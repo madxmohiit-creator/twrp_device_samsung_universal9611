@@ -1,0 +1,45 @@
+﻿=== DEVICE ===
+SM-F415F
+3.7.1_12-0
+F415FXXS3CXD1
+256
+disabled
+365
+=== CRYPTO_TEE ===
+root            12 [tz_worker_threa]
+root            18 [tz_worker_threa]
+root            25 [tz_worker_threa]
+root            32 [tz_worker_threa]
+root            39 [tz_worker_threa]
+root            46 [tz_worker_threa]
+root            53 [tz_worker_threa]
+root            60 [tz_worker_threa]
+root          1735 [tzlog]
+root          1736 [tz_iwsock]
+system        4187 tzdaemon
+root          4192 tzts_daemon
+root          4234 android.hardware.keymaster@4.0-service.samsung
+root          4236 android.hardware.gatekeeper@1.0-service
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2027-01-01 23:08 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2027-01-01 13:51 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2027-01-01 23:08 00000000-0000-0000-0000-564c544b5052-2147483648
+0
+0
+=== MTP_USB ===
+adb
+adb
+ls: /dev/usb-ffs/mtp/: No such file or directory
+=== DMCTL ===
+/system/bin/sh: <stdin>[18]: /system/bin/dmctl: inaccessible or not found
+=== OEM_FSTAB ===
+ls: /vendor/etc/fstab*: No such file or directory
+grep: /vendor/etc/fstab*: No such file or directory
+=== EFS_BACKUP ===
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check,nofail

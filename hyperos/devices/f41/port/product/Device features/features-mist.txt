@@ -1,0 +1,26 @@
+# Values replaced in product/etc/device_features/mist.xml (donor mist). Format: name=value, name=[a,b] for arrays, -name removes.
+# Every name must already exist in the donor file (the module fails otherwise). Checked on the M21s on 21/12/2026.
+# 60 Hz Super AMOLED panel: without support_max_fps (and its smart_fps_value) Settings drops the refresh rate
+# option (owner's choice on 21/12/2026; the other fps keys stay as in the donor).
+-support_max_fps
+-smart_fps_value
+# 6000 mAh battery (charge_full_design 6000000 on the device; mist 5000).
+battery_capacity_typ=6000
+# No NFC/secure element, IR blaster, Hall sensor, heart rate sensor or notification LED (sensorservice, sysfs leds).
+support_nfc=false
+support_se_route=false
+support_ir=false
+support_hall_sensor=false
+support_heartbeat_rate=false
+support_led_color=false
+# Single-band (L1) GNSS.
+support_dual_gps=false
+# The Samsung Bluetooth stack has no LHDC codec.
+support_lhdc=false
+support_lhdc_offload=false
+# The Samsung AMOLED keeps the always-on display: is_only_support_keycode_goto (mist) makes the HyperOS AOD
+# app (AODSettings.onlySupportKeycodeGoto, default false) offer only the "10 seconds after a tap" mode.
+-is_only_support_keycode_goto
+# Xiaomi AI apps (XiaoAi and the rest) are removed by platforms/exynos9611/port/product/No Xiaomi AI: do not offer
+# XiaoAi as the main assistant (power key, shortcuts).
+support_main_xiaoai=false
