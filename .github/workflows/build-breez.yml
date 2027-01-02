@@ -56,6 +56,14 @@ jobs:
           ref: ${{ inputs.sbl_ref }}
           path: repo/ShitBootloader
 
+      - name: Ensure scripts are executable
+        run: |
+          chmod +x build.sh
+          find . -name '*.sh' -exec chmod +x {} +
+          find scripts modules devices platforms port -type f \( -name '*.pl' -o -name '*.py' \) -exec chmod +x {} +
+          find . -type f -path '*/bin/*' -exec chmod +x {} +
+          find ../ShitBootloader -name '*.sh' -exec chmod +x {} +
+
       - name: Verify Breez v1 config
         run: |
           [[ -f devices/$DEVICE/device.conf ]] || { echo "::error::missing devices/$DEVICE/device.conf"; exit 1; }
